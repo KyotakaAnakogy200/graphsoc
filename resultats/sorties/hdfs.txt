@@ -1,0 +1,5 @@
+$ hdfs dfs -du -h /graphsoc/*
+1.1 G    1.1 G    /graphsoc/bronze/cic_ids2017
+713.2 M  713.2 M  /graphsoc/bronze/kafka_flux
+255.1 M  255.1 M  /graphsoc/silver/cic_ids2017
+318.7 M  318.7 M  /graphsoc/gold/cic_ids2017

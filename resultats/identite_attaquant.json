@@ -1,0 +1,47 @@
+{
+ "2017-07-03": {
+  "flux_attaquant": 1,
+  "dont_attaque": 0,
+  "attaques": 0,
+  "part_des_attaques": null,
+  "autres_sources": {}
+ },
+ "2017-07-04": {
+  "flux_attaquant": 6934,
+  "dont_attaque": 6933,
+  "attaques": 6933,
+  "part_des_attaques": 1.0,
+  "autres_sources": {}
+ },
+ "2017-07-05": {
+  "flux_attaquant": 171664,
+  "dont_attaque": 171645,
+  "attaques": 171645,
+  "part_des_attaques": 1.0,
+  "autres_sources": {}
+ },
+ "2017-07-06": {
+  "flux_attaquant": 1153,
+  "dont_attaque": 1059,
+  "attaques": 71907,
+  "part_des_attaques": 0.014727356168384163,
+  "autres_sources": {
+   "INFILTRATION|192.168.10.25": 4,
+   "INFILTRATION|192.168.10.8": 32,
+   "SCAN_INTERNE|192.168.10.8": 70812
+  }
+ },
+ "2017-07-07": {
+  "flux_attaquant": 254342,
+  "dont_attaque": 254210,
+  "attaques": 254946,
+  "part_des_attaques": 0.9971131141496631,
+  "autres_sources": {
+   "BOTNET|192.168.10.14": 139,
+   "BOTNET|192.168.10.15": 220,
+   "BOTNET|192.168.10.5": 109,
+   "BOTNET|192.168.10.8": 117,
+   "BOTNET|192.168.10.9": 151
+  }
+ }
+}

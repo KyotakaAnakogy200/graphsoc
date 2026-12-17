@@ -1,0 +1,4 @@
+*
+!*.xml
+!demarrer.sh
+!hadoop-3.4.1-lean.tar.gz

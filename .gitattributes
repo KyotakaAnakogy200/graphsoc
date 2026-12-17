@@ -1,0 +1,15 @@
+# fins de ligne Unix : les scripts sont executes dans des conteneurs Linux
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.emf binary
+*.docx binary
+*.pptx binary
+*.pdf binary
+*.joblib binary
+*.vsdx binary
+*.moo binary
+*.mcd binary
+*.boo binary
+*.bcd binary

@@ -1,0 +1,309 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,cite}
+\begin{document}
+\title{GraphSOC: A Polyglot NoSQL Streaming Framework for Network Intrusion Detection, and What Graph Features Really Learn}
+\author{\IEEEauthorblockN{LOUA Pépé Marcel}
+\IEEEauthorblockA{\textit{Engineering Cycle, Cybersecurity} \\
+\textit{ISGA, Morocco} \\
+\textit{Supervised by Pr. Mohamed Hanine}}}
+\maketitle
+
+\begin{abstract}
+Flow-based intrusion detection systems judge each connection in isolation and may miss an attacker who moves from one host to the next. We present GraphSOC, an open streaming framework that combines Kafka, Spark, HDFS and four NoSQL stores (Cassandra, MongoDB, Redis, Neo4j), each serving one need of a security operations centre, and we use it to test whether causal graph features improve detection. On the corrected CIC-IDS2017 dataset (2.1 million flows), graph features raise the macro F1 of a random forest from 0.932 to 0.961 on known attacks, but do not help gradient boosting. On attack days never seen in training, they lift brute-force recall from 0.12 to 1.00 at a 1\% false positive rate, yet reduce recall on internal discovery from 0.56 to 0.26. A control experiment explains the paradox: one host launches almost every attack in the dataset, so graph features can encode the attacker's place in the network rather than its behaviour; transferred to UNSW-NB15, the graph-based model even becomes inverted (ROC-AUC 0.01). Without labels, however, graph features are the best anomaly signal (PR-AUC 0.95 against 0.86). The full pipeline runs on a laptop and raises alerts in 0.8 s (median) at 1,000 flows/s.
+\end{abstract}
+\begin{IEEEkeywords}
+intrusion detection, graph features, NoSQL, polyglot persistence, stream processing, Apache Spark, Neo4j, dataset bias, MITRE ATT\&CK
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+A security operations centre (SOC) must collect, correlate and act on a continuous stream of network events. Most machine learning detectors used for this task classify each network flow on its own. This works for noisy attacks such as denial of service, but an intruder who has compromised one workstation and quietly probes its neighbours produces flows that look ordinary one by one. What changes is the structure: the workstation suddenly contacts many hosts and services.
+
+
+Graph representations are a natural answer, and recent work reports gains with graph neural networks \cite{r5}. Two questions are less often asked. First, does the gain come from the graph structure itself, or from simple temporal counters that need no graph? Second, public datasets are generated in a small laboratory network: does a graph model learn how an attacker behaves, or where the attacker sits?
+
+
+We study three research questions:
+
+
+\begin{itemize}
+\item \textbf{RQ1.} Do causal graph features improve detection, for known attacks, for attacks never seen in training, and on another network?
+\item \textbf{RQ2.} Which load and which flow-to-alert delay can a complete polyglot pipeline sustain on a single commodity laptop?
+\item \textbf{RQ3.} Is one specialised NoSQL store per need faster than MongoDB alone?
+\end{itemize}
+
+Our contributions are: (i) an open, reproducible pipeline in which the same code computes features offline and online; (ii) an ablation that separates flow, temporal and graph features under four evaluation protocols; (iii) evidence that CIC-IDS2017 lets graph features memorise the attacker's position, with a control experiment to detect it; and (iv) measurements of the streaming path and of five typical SOC queries.
+
+
+\section{Related Work}
+
+\textbf{Datasets.} CIC-IDS2017 \cite{r1} is one of the most used benchmarks. Engelen et al. \cite{r2} and Liu et al. \cite{r3} found errors in its traffic, feature extraction and labels, and released corrected versions; we use the latter. UNSW-NB15 \cite{r4} offers a different network; its raw traffic was later processed with the same flow meter as CIC-IDS2017 \cite{r6}, which makes a direct transfer test possible. Sarhan et al. \cite{r7} argue for such common feature sets.
+
+
+\textbf{Graph-based detection.} E-GraphSAGE \cite{r5} classifies flows as edges of a graph and reports gains on several benchmarks. Latte \cite{r8} targets lateral movement in enterprise graphs by looking for rare paths between machines. These systems learn representations; we deliberately use explicit, cheap features so that their effect can be isolated and explained.
+
+
+\textbf{Evaluation pitfalls.} Sommer and Paxson \cite{r9} warned that the success of machine learning in this field depends on understanding what the system actually learns. Our control experiment follows this advice.
+
+
+\textbf{Big data platforms.} Spark Structured Streaming \cite{r10} provides incremental processing with checkpointed offsets, and Cassandra \cite{r11} provides write-optimised storage. We combine them with document, key-value and graph stores, and measure the benefit instead of assuming it.
+
+
+\section{Proposed Framework}
+
+\subsection{Architecture}
+
+Fig. 1 shows the platform. Data follow an ELT flow: original CSV files are loaded untouched into the Bronze zone of HDFS, cleaned with PySpark into Silver, then enriched with temporal and graph features into Gold. At run time, a replayer publishes Silver flows to Kafka as a probe would. Spark Structured Streaming archives raw messages and runs detection on each micro-batch. All services run in Docker containers with authentication on the four stores and ports bound to the local interface.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/GraphSOC_Architecture_en.png}
+\caption{Architecture of GraphSOC. Orange: ingestion; blue: writes; dashed: dashboard queries.}
+\end{figure}
+
+\subsection{One store per need}
+
+\textbf{Cassandra} logs every flow, partitioned by source address and day, so that ``everything this address did between 2 and 3 p.m.'' is a single sequential read. \textbf{MongoDB} stores alerts, incidents and STIX 2.1 indicators, whose structure varies. \textbf{Redis} holds the blocklist, checked for every batch, and broadcasts new alerts. \textbf{Neo4j} holds hosts, services, alerts and ATT\&CK techniques. Alerts and the flow log are written before a batch is committed; Neo4j is updated asynchronously and is eventually consistent, since it can be rebuilt from the log.
+
+
+\subsection{Three detection layers}
+
+A flow is suspicious if (i) an address is in the threat intelligence blocklist, (ii) a fixed threshold rule fires on the sliding window (for instance 100 ports tried on one host), or (iii) the classifier score exceeds a threshold tuned on validation data. Suspicious flows with the same source, target and family are merged into one alert per five-minute slot, mapped to a MITRE ATT\&CK technique, and explained with SHAP values \cite{r12}. An attack path is returned only if each hop carries suspicious traffic and the hops are in chronological order.
+
+
+\section{Methodology}
+
+\subsection{Data}
+
+The corrected CIC-IDS2017 contains 2,099,976 flows over five days, including 505,431 effective attack flows. The 11,979 flows labelled ``Attempted'' (attacks without effect) feed the graph state but are excluded from training and testing, because their label is ambiguous. We group labels into eight attack families. We separate \textbf{internal discovery}, a port scan launched by an already compromised workstation, from external scans, because it is the step that precedes lateral movement.
+
+
+\subsection{Features}
+
+We compare three groups. \textbf{F}: 77 CICFlowMeter statistics of the flow. \textbf{T}: six temporal counters over a five-minute sliding window (flows per source, per target and per pair, failure ratio, bytes, inter-arrival time). \textbf{G}: 14 graph features on the host graph of the same window: out-degree in hosts and in services, in-degrees, ports per pair, new edges and new neighbours, PageRank, betweenness \cite{r13} and Louvain community \cite{r14}, the last three being refreshed every minute.
+
+
+Computation is strictly causal: flows are ordered by their end time, and a flow only sees itself and flows that ended before it. Addresses, port numbers and timestamps are never given to the models. Unit tests check that the incremental window equals a naive recomputation and that splitting the stream differently yields identical features.
+
+
+\subsection{Protocols}
+
+\begin{itemize}
+\item \textbf{A, known attacks.} For each label and day, the first 60\% of flows train and the last 40\% test; nine classes.
+\item \textbf{B, unseen attacks.} One full day is held out; the families of that day are absent from training; binary decision.
+\item \textbf{C, transfer.} Train on CIC-IDS2017, test on UNSW-NB15.
+\item \textbf{D, unsupervised.} Isolation Forest \cite{r15} trained on Monday, which contains no attack.
+\end{itemize}
+
+The main model is histogram gradient boosting; random forest and logistic regression serve as references. Training sets are capped at 120,000 flows per class (60,000 for the references) with softened class weights; test sets are complete. Supervised tree models are trained with three random seeds. For protocol A we report McNemar's test \cite{r16} and, because neighbouring flows are not independent, a bootstrap over five-minute blocks. For B to D we report recall at a 1\% false positive rate (FPR), with the threshold read on the test ROC curve.
+
+
+\section{Experimental Results}
+
+\subsection{RQ1: known attacks}
+
+\begin{table}[!t]
+\caption{Protocol A: macro F1 and false positive rate}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{F} & \textbf{F+T} & \textbf{F+G} & \textbf{F+T+G} \\
+\midrule
+Gradient boosting, F1 & 0.890 $\pm$ 0.010 & 0.875 $\pm$ 0.004 & 0.884 $\pm$ 0.007 & 0.882 $\pm$ 0.003 \\
+Gradient boosting, FPR (\%) & 0.29 & 0.81 & 1.03 & 1.00 \\
+Random forest, F1 & 0.932 $\pm$ 0.002 & 0.944 $\pm$ 0.011 & 0.961 $\pm$ 0.010 & 0.951 $\pm$ 0.002 \\
+Random forest, FPR (\%) & 0.40 & 0.81 & 0.28 & 0.56 \\
+Logistic regression, F1 & 0.750 & 0.776 & 0.796 & 0.778 \\
+Logistic regression, FPR (\%) & 0.97 & 1.13 & 0.50 & 0.66 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Graph features help the random forest: macro F1 rises from 0.932 to 0.961 and the FPR falls from 0.40\% to 0.28\% (block bootstrap 95\% CI of the F1 gain: [+0.024, +0.077]). The gain concentrates on the rare classes: infiltration F1 goes from 0.56 to 0.71 and internal discovery from 0.90 to 0.97. Gradient boosting, in contrast, does not benefit (CI [-0.046, +0.016]) and its FPR rises from 0.29\% to 1.03\%. With this many test flows McNemar's test is significant for every pair, so we rely on the block bootstrap, which accounts for correlated neighbouring flows.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/qr1_a.png}
+\caption{Protocol A, random forest: F1 per class with flow features only (orange) and with graph features (blue).}
+\end{figure}
+
+Where do the extra false positives come from? For the deployed gradient boosting model, 78\% of them are benign flows emitted by a host that was attacking during the previous five minutes, mostly DNS requests of the compromised workstation. Context features flag the host rather than the flow. Excluding those hosts, the FPR is 0.22\%. For an analyst this is closer to a correct host-level alert than to a false alarm, but it must be reported.
+
+
+\subsection{RQ1: unseen attacks}
+
+\begin{table}[!t]
+\caption{Protocol B: recall at 1\% FPR on a held-out day (mean of 3 seeds)}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Held-out day, family} & \textbf{F} & \textbf{F+T} & \textbf{F+G} & \textbf{F+T+G} \\
+\midrule
+Tue, brute force (n=6,933) & 0.12 & 0.00 & 1.00 & 1.00 \\
+Wed, DoS (n=171,634) & 0.99 & 1.00 & 1.00 & 1.00 \\
+Wed, exploitation (n=11) & 1.00 & 1.00 & 1.00 & 1.00 \\
+Thu, exploitation (n=104) & 0.11 & 0.97 & 1.00 & 1.00 \\
+Thu, infiltration (n=36) & 0.73 & 0.30 & 0.35 & 0.35 \\
+Thu, internal discovery (n=71,767) & 0.56 & 0.99 & 0.26 & 0.08 \\
+Fri, botnet (n=736) & 0.21 & 0.01 & 0.06 & 0.06 \\
+Fri, DDoS (n=95,144) & 1.00 & 1.00 & 1.00 & 1.00 \\
+Fri, external scan (n=159,066) & 1.00 & 1.00 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table II shows a contrasted picture. On Tuesday, flow features miss the unseen brute-force attacks (0.12 [0.00--0.35]), while any graph set finds all of them. On Thursday the opposite occurs: graph features lower the recall of internal discovery to 0.26 [0.06--0.46], while temporal counters alone reach 0.99. The botnet traffic of Friday, short and low-rate, is missed by every feature set.
+
+
+\subsection{Control: behaviour or position?}
+
+In CIC-IDS2017, a single address, 172.16.0.1 (the firewall that hides the attacker), emits 100\% of Tuesday's and 100\% of Wednesday's attacks, and only 20 benign flows over these two days. A trivial rule on the source address would therefore be almost perfect. The internal discovery of Thursday is the exception: it comes from an internal workstation, 192.168.10.8. We split G into \textbf{behaviour} features, which describe what the source does (hosts and services contacted, ports per pair, new edges, new neighbours), and \textbf{position} features, which describe where it sits (in-degrees, PageRank, betweenness, community).
+
+
+\begin{table}[!t]
+\caption{Protocol B with split graph features: recall at 1\% FPR}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Held-out day, family} & \textbf{F + behaviour} & \textbf{F + position} \\
+\midrule
+Tue, brute force & 1.00 & 1.00 \\
+Thu, internal discovery & 0.66 [0.22--0.95] & 0.55 [0.47--0.69] \\
+Thu, infiltration & 0.51 [0.31--0.78] & 0.66 [0.50--0.75] \\
+Fri, botnet & 0.03 [0.00--0.05] & 0.39 [0.24--0.55] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Position features alone still detect Tuesday's brute force (1.00): the model recognises the attacker's place in the graph, learned from the other days, not a brute-force behaviour. On Thursday, where the attacker is a new host, behaviour features do better than position features (0.66 [0.22--0.95] against 0.55 [0.47--0.69]) but vary strongly between seeds. The Tuesday gain is thus not evidence that graph features generalise; Thursday is the only honest test of an unseen attacker in this dataset, and there simple temporal counters win.
+
+
+\subsection{RQ1: transfer and unsupervised detection}
+
+\begin{table}[!t]
+\caption{Protocol C: CIC-IDS2017 $\rightarrow$ UNSW-NB15 (3,480,335 flows, 2.6\% attacks)}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Features} & \textbf{Transfer PR-AUC} & \textbf{Transfer ROC-AUC} & \textbf{Within UNSW PR-AUC} \\
+\midrule
+F & 0.120 & 0.61 [0.47--0.71] & 0.848 \\
+F+T & 0.027 & 0.48 [0.46--0.52] & 0.910 \\
+F+G & 0.013 & 0.01 [0.01--0.01] & 0.856 \\
+F+T+G & 0.013 & 0.01 [0.01--0.01] & 0.901 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Transfer to another network fails for every feature set, which matches earlier observations on these benchmarks, but the failure is not uniform. With flow features the model keeps a weak signal (ROC-AUC 0.61). With graph features it becomes \textbf{inverted} (ROC-AUC 0.01): it ranks benign UNSW traffic above attacks, and at the default threshold it flags 67\% of benign flows. Graph features learned the topology of the CIC-IDS2017 laboratory, which does not exist elsewhere. When the model is trained and tested on UNSW-NB15 itself (last column), graph features bring almost nothing over flow features, while temporal counters do.
+
+
+The unsupervised setting tells a different story. An Isolation Forest trained on attack-free Monday reaches a PR-AUC of 0.86 with flow features, 0.92 with temporal counters and 0.95 with the 14 graph features alone. Without labels the model cannot learn the attacker's address; it only learns what normal structure looks like, and hosts that suddenly contact many hosts or services stand out. This is the clearest evidence in our study that graph features carry behavioural information.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/qr1_d.png}
+\caption{Protocol D: Isolation Forest trained on Monday, tested on Tuesday to Friday (mean of 3 seeds).}
+\end{figure}
+
+\subsection{RQ2: streaming pipeline}
+
+All services ran on one laptop (Intel Core i7-8665U, 4 cores, 16 GB, of which 7.7 GB for Docker). The replayer sent Friday-afternoon traffic at a fixed rate for 20 s, five times per rate. The delay is measured from the moment a flow is published to Kafka until its alert is stored in MongoDB and published in Redis.
+
+
+\begin{table}[!t]
+\caption{RQ2: throughput and flow-to-alert delay (median of 5 runs)}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Offered (flows/s)} & \textbf{Processed (flows/s)} & \textbf{Median delay (s)} & \textbf{95th pct. (s)} \\
+\midrule
+500 & 466 & 0.88 & 1.80 \\
+1,000 & 925 & 0.82 & 1.72 \\
+1,500 & 1,268 & 1.20 & 3.28 \\
+2,000 & 1,812 & 1.32 & 3.48 \\
+3,000 & 2,251 & 2.62 & 6.97 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The 3-second target holds at the 95th percentile up to 1,000 flows/s, and the median stays below 3 s up to 3,000 flows/s. Beyond about 2,251 flows/s the pipeline saturates. The 5,000 flows/s goal of the specification is therefore not reached on this machine. Profiling shows that detection itself is cheap (about 0.1 s per 15,000 flows for the graph state); time goes to decoding messages in the Spark driver and to writing every flow to Cassandra, on a machine where seven services share four cores and memory had to be reduced to avoid swapping.
+
+
+A complete replay of Thursday afternoon (16:30--18:50, 174,773 flows at 1,200 flows/s) stored exactly the same number of flows in Cassandra, with no loss or duplicate, and a median delay of 1.14 s. Neo4j returned attack paths in 29 ms, and the audit chain detected a deliberately modified alert. The reconstructed path 172.16.0.1 $\rightarrow$ 192.168.10.51 $\rightarrow$ 192.168.10.8 shows a limit: the middle hop is built from flows that the model flagged during the scan, and the dataset documents no attack from 192.168.10.51; the path must be read as a lead for the analyst, not a proof.
+
+
+\subsection{RQ3: polyglot persistence}
+
+\begin{table}[!t]
+\caption{RQ3: median latency, same 300,000 flows, 5 series}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Query (specialised store)} & \textbf{Specialised (ms)} & \textbf{MongoDB (ms)} & \textbf{Ratio} \\
+\midrule
+100 latest flows of an IP (Cassandra) & 9.73 & 2.81 & 1/3.5 \\
+one hour of an IP (Cassandra) & 76.53 & 14.26 & 1/5.4 \\
+10 IPs in blocklist (Redis) & 0.38 & 1.09 & 2.9$\times$ \\
+increment a counter (Redis) & 0.29 & 0.76 & 2.6$\times$ \\
+shortest path, $\leq$ 4 hops (Neo4j) & 3.60 & 1,457 & 405.1$\times$ \\
+Write flows (Cassandra), flows/s & 9,020 & 37,853 & 1/4.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The graph store is the clear winner: a shortest path query takes 3.6 ms in Neo4j against 1,457 ms with MongoDB's \$graphLookup, which explores the whole neighbourhood before filtering. Redis is about three times faster than MongoDB for blocklist checks and counters, a margin that matters because these operations run for every batch. Cassandra, however, is slower than MongoDB both for reads and for writes in our setting: one node with a reduced heap, and a Python driver that builds one object per row. Cassandra's advantages, linear scaling of writes and availability across nodes, do not appear on a single machine. Polyglot persistence is thus justified here by the graph and in-memory stores, not by the wide-column store.
+
+
+\section{Discussion}
+
+\textbf{What graph features learn.} Graph features are not a free gain. They help when the training data contain the same kind of structural signal as the test data, and they can mislead a model when the dataset links attacks to one address. Any benchmark built in a small laboratory network with a single attacking host invites this shortcut. We recommend reporting a position-only control, or a source-address baseline, next to any graph-based result.
+
+
+\textbf{Temporal counters are strong.} On the only test with a genuinely new attacking host, six counters without any graph structure gave the best recall. Graph-specific measures such as PageRank or communities should be compared with such counters before being credited.
+
+
+\textbf{Alert level matters.} Flow-level false positive rates hide what an analyst sees. In the Thursday replay, the first version produced 720 alerts, most of them from the compromised workstation contacting the Internet. A simple consistency constraint (internal discovery must target an internal host) reduced this to 131 alerts, of which 65 still contain no malicious flow.
+
+
+\textbf{Limitations.} The results come from one dataset with a single attack scenario per day, three seeds, and one machine. Thresholds of the rule layer were fixed beforehand but not validated on other networks. The attack path search can include a hop that did not exist, as shown above. The blockchain-style audit chain is a single-node prototype without consensus.
+
+
+\section{Conclusion}
+
+GraphSOC shows that a complete SOC pipeline, from ingestion to explained and auditable alerts, can run on one laptop with open-source components. Each store earns its place except, at this scale, Cassandra. On the main research question, the answer is nuanced: graph features improve a random forest on known attacks, and they are the best signal for unsupervised anomaly detection, but their spectacular supervised gain on unseen attacks is explained by the attacker's fixed position in the dataset. Future work will test graph features on datasets with several attacking hosts and on real enterprise traffic, compare them with graph neural networks, and deploy the pipeline on a cluster.
+
+
+The code, configuration and results are available with the project deliverables.
+
+
+\begin{thebibliography}{99}
+\bibitem{r1} I. Sharafaldin, A. Habibi Lashkari, and A. A. Ghorbani, ``Toward generating a new intrusion detection dataset and intrusion traffic characterization,'' in \emph{Proc. ICISSP}, 2018, pp. 108--116.
+\bibitem{r2} G. Engelen, V. Rimmer, and W. Joosen, ``Troubleshooting an intrusion detection dataset: The CICIDS2017 case study,'' in \emph{Proc. IEEE SPW}, 2021, pp. 7--12.
+\bibitem{r3} L. Liu, G. Engelen, T. Lynar, D. Essam, and W. Joosen, ``Error prevalence in NIDS datasets: A case study on CIC-IDS-2017 and CSE-CIC-IDS-2018,'' in \emph{Proc. IEEE CNS}, 2022, pp. 254--262.
+\bibitem{r4} N. Moustafa and J. Slay, ``UNSW-NB15: A comprehensive data set for network intrusion detection systems,'' in \emph{Proc. MilCIS}, 2015, pp. 1--6.
+\bibitem{r5} W. W. Lo, S. Layeghy, M. Sarhan, M. Gallagher, and M. Portmann, ``E-GraphSAGE: A graph neural network based intrusion detection system for IoT,'' in \emph{Proc. IEEE/IFIP NOMS}, 2022, pp. 1--9.
+\bibitem{r6} H. Mohammadian, A. Habibi Lashkari, and A. A. Ghorbani, ``Poisoning and evasion: Deep learning-based NIDS under adversarial attacks,'' in \emph{Proc. PST}, 2024, pp. 1--9.
+\bibitem{r7} M. Sarhan, S. Layeghy, and M. Portmann, ``Towards a standard feature set for network intrusion detection system datasets,'' \emph{Mobile Networks and Applications}, vol. 27, no. 1, pp. 357--370, 2022.
+\bibitem{r8} Q. Liu et al., ``Latte: Large-scale lateral movement detection,'' in \emph{Proc. IEEE MILCOM}, 2018, pp. 1--6.
+\bibitem{r9} R. Sommer and V. Paxson, ``Outside the closed world: On using machine learning for network intrusion detection,'' in \emph{Proc. IEEE S\&P}, 2010, pp. 305--316.
+\bibitem{r10} M. Armbrust et al., ``Structured streaming: A declarative API for real-time applications in Apache Spark,'' in \emph{Proc. ACM SIGMOD}, 2018, pp. 601--613.
+\bibitem{r11} A. Lakshman and P. Malik, ``Cassandra: A decentralized structured storage system,'' \emph{ACM SIGOPS Oper. Syst. Rev.}, vol. 44, no. 2, pp. 35--40, 2010.
+\bibitem{r12} S. M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{Proc. NeurIPS}, 2017, pp. 4765--4774.
+\bibitem{r13} U. Brandes, ``A faster algorithm for betweenness centrality,'' \emph{J. Math. Sociol.}, vol. 25, no. 2, pp. 163--177, 2001.
+\bibitem{r14} V. D. Blondel, J.-L. Guillaume, R. Lambiotte, and E. Lefebvre, ``Fast unfolding of communities in large networks,'' \emph{J. Stat. Mech.}, vol. 2008, no. 10, p. P10008, 2008.
+\bibitem{r15} F. T. Liu, K. M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in \emph{Proc. IEEE ICDM}, 2008, pp. 413--422.
+\bibitem{r16} Q. McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol. 12, no. 2, pp. 153--157, 1947.
+\end{thebibliography}
+\end{document}

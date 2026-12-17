@@ -1,0 +1,26 @@
+﻿id_hote;ip;zone;nom;criticite
+0;104.17.19.11;externe;104.17.19.11;inconnue
+1;104.97.94.187;externe;104.97.94.187;inconnue
+2;172.16.0.1;externe;172.16.0.1;inconnue
+3;192.168.10.12;interne;Poste Ubuntu 16.4;moyenne
+4;192.168.10.14;interne;Poste Windows 10;moyenne
+5;192.168.10.15;interne;Poste Windows 10;moyenne
+6;192.168.10.16;interne;Poste Ubuntu 16.4;moyenne
+7;192.168.10.17;interne;Poste Ubuntu 14.4;moyenne
+8;192.168.10.19;interne;Poste Ubuntu 14.4;moyenne
+9;192.168.10.25;interne;Poste MAC;moyenne
+10;192.168.10.255;interne;192.168.10.255;inconnue
+11;192.168.10.3;interne;Controleur de domaine et DNS;haute
+12;192.168.10.5;interne;Poste Windows 8.1;moyenne
+13;192.168.10.50;interne;Serveur web;haute
+14;192.168.10.51;interne;Serveur Ubuntu;haute
+15;192.168.10.8;interne;Poste Windows Vista;moyenne
+16;192.168.10.9;interne;Poste Windows 7;moyenne
+17;205.174.165.73;externe;205.174.165.73;inconnue
+18;224.0.0.251;externe;224.0.0.251;inconnue
+19;23.194.108.193;externe;23.194.108.193;inconnue
+20;23.194.142.22;externe;23.194.142.22;inconnue
+21;23.210.202.27;externe;23.210.202.27;inconnue
+22;54.69.41.35;externe;54.69.41.35;inconnue
+23;54.86.213.164;externe;54.86.213.164;inconnue
+24;74.121.138.156;externe;74.121.138.156;inconnue

@@ -1,0 +1,183 @@
+# GraphSOC : toute la plateforme sur un poste.
+#   python infra/generer_env.py      (une seule fois : mots de passe aleatoires dans .env)
+#   docker compose up -d --build     (bases + streaming + tableau de bord)
+#   docker compose run --rm outils python3 -m graphsoc.rejoueur --jour friday --debit 2000
+name: graphsoc
+
+x-journal: &journal
+  logging: {driver: json-file, options: {max-size: "10m", max-file: "2"}}
+  networks: [soc]
+
+x-app: &app
+  <<: *journal
+  image: graphsoc/app:1.0
+  env_file: .env
+  environment: &env-app
+    KAFKA_BOOTSTRAP: kafka:9092
+    HDFS_HOTE: hdfs
+    CASSANDRA_HOTE: cassandra
+    MONGO_URL: mongodb://mongodb:27017
+    REDIS_HOTE: redis
+    REDIS_PORT: "6379"
+    NEO4J_URL: bolt://neo4j:7687
+    GRAPHSOC_RACINE: /projet
+  volumes: [".:/projet"]
+  working_dir: /projet
+
+services:
+  kafka:
+    <<: *journal
+    image: apache/kafka:4.1.1
+    container_name: graphsoc-kafka
+    mem_limit: 900m
+    ports: ["127.0.0.1:29092:29092"]
+    environment:
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx256m
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: INTERNE://:9092,CONTROLEUR://:9093,HOTE://:29092
+      KAFKA_ADVERTISED_LISTENERS: INTERNE://kafka:9092,HOTE://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNE:PLAINTEXT,CONTROLEUR:PLAINTEXT,HOTE:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNE
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLEUR
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_BYTES: 1073741824
+    volumes: ["kafka:/var/lib/kafka/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null"]
+      interval: 15s
+      timeout: 15s
+      retries: 20
+
+  hdfs:                # lac de donnees : /graphsoc/bronze, silver, gold
+    <<: *journal
+    image: graphsoc/hdfs:3.4.1
+    build: {context: infra/hdfs}
+    container_name: graphsoc-hdfs
+    hostname: hdfs
+    mem_limit: 900m
+    ports: ["127.0.0.1:9870:9870"]
+    volumes: ["hdfs:/donnees"]
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q OFF && hdfs dfsadmin -report | grep -q 'Live datanodes (1)'"]
+      interval: 15s
+      timeout: 20s
+      retries: 20
+
+  cassandra:
+    <<: *journal
+    image: cassandra:5.0
+    container_name: graphsoc-cassandra
+    mem_limit: 1300m
+    # authentification activee, puis point d'entree officiel
+    entrypoint:
+      - bash
+      - -c
+      - >
+        sed -i 's/AllowAllAuthenticator/PasswordAuthenticator/; s/AllowAllAuthorizer/CassandraAuthorizer/'
+        /etc/cassandra/cassandra.yaml && exec docker-entrypoint.sh cassandra -f
+    ports: ["127.0.0.1:9042:9042"]
+    environment:
+      CASSANDRA_CLUSTER_NAME: GraphSOC
+      MAX_HEAP_SIZE: 640M
+      HEAP_NEWSIZE: 160M
+      JVM_EXTRA_OPTS: -XX:ParallelGCThreads=2 -XX:ConcGCThreads=1
+    volumes: ["cassandra:/var/lib/cassandra"]
+    healthcheck:
+      test: ["CMD-SHELL", "nodetool statusbinary | grep -q running"]
+      interval: 15s
+      timeout: 15s
+      retries: 30
+
+  mongodb:
+    <<: *journal
+    image: mongo:8.2.3
+    container_name: graphsoc-mongodb
+    mem_limit: 900m
+    command: ["--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["127.0.0.1:27018:27017"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_UTIL}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_MDP}
+    volumes: ["mongodb:/data/db"]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' | grep -q 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+
+  redis:
+    <<: *journal
+    image: redis:7.4-alpine
+    container_name: graphsoc-redis
+    mem_limit: 200m
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_MDP\" --maxmemory 128mb --maxmemory-policy volatile-lru --appendonly yes"]
+    ports: ["127.0.0.1:6380:6379"]
+    environment: {REDIS_MDP: "${REDIS_MDP}"}
+    volumes: ["redis:/data"]
+    healthcheck: {test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_MDP\" ping 2>/dev/null | grep -q PONG"], interval: 5s, retries: 20}
+
+  neo4j:
+    <<: *journal
+    image: neo4j:5.26-community
+    container_name: graphsoc-neo4j
+    mem_limit: 1100m
+    ports: ["127.0.0.1:7475:7474", "127.0.0.1:7688:7687"]   # 7474/7687 deja pris par le Neo4j du TP7
+    environment:
+      NEO4J_AUTH: ${NEO4J_UTIL}/${NEO4J_MDP}
+      NEO4J_PLUGINS: '["graph-data-science"]'
+      NEO4J_server_memory_heap_initial__size: 384m
+      NEO4J_server_memory_heap_max__size: 384m
+      NEO4J_server_memory_pagecache_size: 96m
+      NEO4J_server_bolt_advertised__address: localhost:7688
+    volumes: ["neo4j:/data", "neo4j_plugins:/plugins"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 40
+
+  init:
+    <<: *app
+    build: {context: infra/app}
+    container_name: graphsoc-init
+    command: python3 -m graphsoc.initialiser
+    depends_on:
+      kafka: {condition: service_healthy}
+      hdfs: {condition: service_healthy}
+      cassandra: {condition: service_healthy}
+      mongodb: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      neo4j: {condition: service_healthy}
+
+  streaming:
+    <<: *app
+    container_name: graphsoc-streaming
+    mem_limit: 2200m
+    command: python3 -m graphsoc.streaming ${OPTIONS_STREAMING:-}
+    environment: {<<: *env-app, OMP_NUM_THREADS: "3"}     # evite que le modele et Spark se disputent les coeurs
+    ports: ["127.0.0.1:4040:4040"]
+    depends_on: {init: {condition: service_completed_successfully}}
+    restart: on-failure
+
+  tableau:
+    <<: *app
+    container_name: graphsoc-tableau
+    mem_limit: 600m
+    command: streamlit run tableau_de_bord/app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on: {init: {condition: service_completed_successfully}}
+
+  outils:            # traitements par lots, entrainement, rejoueur, bancs d'essai
+    <<: *app
+    profiles: [outils]
+    command: bash
+
+networks:
+  soc: {}
+volumes: {kafka: {}, hdfs: {}, cassandra: {}, mongodb: {}, redis: {}, neo4j: {}, neo4j_plugins: {}}

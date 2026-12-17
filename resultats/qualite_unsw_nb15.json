@@ -1,0 +1,299 @@
+{
+ "lignes_brutes": 3540241,
+ "lignes_invalides": 0,
+ "lignes_avec_valeur_infinie_ou_manquante": 0,
+ "lignes_propres": 3480335,
+ "doublons_retires": 59906,
+ "variables_flux": [
+  "protocole",
+  "duree_us",
+  "paquets_aller",
+  "paquets_retour",
+  "octets_aller",
+  "octets_retour",
+  "fwd_packet_length_max",
+  "fwd_packet_length_min",
+  "fwd_packet_length_mean",
+  "fwd_packet_length_std",
+  "bwd_packet_length_max",
+  "bwd_packet_length_min",
+  "bwd_packet_length_mean",
+  "bwd_packet_length_std",
+  "flow_bytes_s",
+  "flow_packets_s",
+  "flow_iat_mean",
+  "flow_iat_std",
+  "flow_iat_max",
+  "flow_iat_min",
+  "fwd_iat_total",
+  "fwd_iat_mean",
+  "fwd_iat_std",
+  "fwd_iat_max",
+  "fwd_iat_min",
+  "bwd_iat_total",
+  "bwd_iat_mean",
+  "bwd_iat_std",
+  "bwd_iat_max",
+  "bwd_iat_min",
+  "fwd_psh_flags",
+  "bwd_psh_flags",
+  "fwd_urg_flags",
+  "bwd_urg_flags",
+  "fwd_header_length",
+  "bwd_header_length",
+  "fwd_packets_s",
+  "bwd_packets_s",
+  "packet_length_min",
+  "packet_length_max",
+  "packet_length_mean",
+  "packet_length_std",
+  "packet_length_variance",
+  "fin_flag_count",
+  "syn_flag_count",
+  "rst_flag_count",
+  "psh_flag_count",
+  "ack_flag_count",
+  "urg_flag_count",
+  "cwr_flag_count",
+  "ece_flag_count",
+  "down_up_ratio",
+  "average_packet_size",
+  "fwd_segment_size_avg",
+  "bwd_segment_size_avg",
+  "fwd_bytes_bulk_avg",
+  "fwd_packet_bulk_avg",
+  "fwd_bulk_rate_avg",
+  "bwd_bytes_bulk_avg",
+  "bwd_packet_bulk_avg",
+  "bwd_bulk_rate_avg",
+  "subflow_fwd_packets",
+  "subflow_fwd_bytes",
+  "subflow_bwd_packets",
+  "subflow_bwd_bytes",
+  "fwd_init_win_bytes",
+  "bwd_init_win_bytes",
+  "fwd_act_data_pkts",
+  "fwd_seg_size_min",
+  "active_mean",
+  "active_std",
+  "active_max",
+  "active_min",
+  "idle_mean",
+  "idle_std",
+  "idle_max",
+  "idle_min"
+ ],
+ "par_jour_et_etiquette": [
+  {
+   "jour": "2015-01-22",
+   "etiquette": "Analysis",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 54
+  },
+  {
+   "jour": "2015-01-22",
+   "etiquette": "Backdoor",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 64
+  },
+  {
+   "jour": "2015-01-22",
+   "etiquette": "Benign",
+   "famille": "NORMAL",
+   "tentative": false,
+   "count": 1691536
+  },
+  {
+   "jour": "2015-01-22",
+   "etiquette": "DoS",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 676
+  },
+  {
+   "jour": "2015-01-22",
+   "etiquette": "Exploits",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 4538
+  },
+  {
+   "jour": "2015-01-22",
+   "etiquette": "Fuzzers",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 5627
+  },
+  {
+   "jour": "2015-01-22",
+   "etiquette": "Generic",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 680
+  },
+  {
+   "jour": "2015-01-22",
+   "etiquette": "Reconnaissance",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 2489
+  },
+  {
+   "jour": "2015-01-22",
+   "etiquette": "Shellcode",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 315
+  },
+  {
+   "jour": "2015-01-22",
+   "etiquette": "Worms",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 37
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "Analysis",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 52
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "Backdoor",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 98
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "Benign",
+   "famille": "NORMAL",
+   "tentative": false,
+   "count": 478524
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "DoS",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 1037
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "Exploits",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 7268
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "Fuzzers",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 6413
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "Generic",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 1074
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "Reconnaissance",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 3870
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "Shellcode",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 489
+  },
+  {
+   "jour": "2015-02-17",
+   "etiquette": "Worms",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 65
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "Analysis",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 279
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "Backdoor",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 290
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "Benign",
+   "famille": "NORMAL",
+   "tentative": false,
+   "count": 1220692
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "DoS",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 2754
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "Exploits",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 19145
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "Fuzzers",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 17573
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "Generic",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 2878
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "Reconnaissance",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 10376
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "Shellcode",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 1298
+  },
+  {
+   "jour": "2015-02-18",
+   "etiquette": "Worms",
+   "famille": "ATTAQUE",
+   "tentative": false,
+   "count": 144
+  }
+ ],
+ "duree_s": 468.1
+}

@@ -1,0 +1,8 @@
+$ docker compose ps
+NAME                 IMAGE                  STATUS                      PORTS
+graphsoc-cassandra   cassandra:5.0          Up 45 minutes (healthy)     127.0.0.1:9042->9042/tcp
+graphsoc-hdfs        graphsoc/hdfs:3.4.1    Up 45 minutes (healthy)     127.0.0.1:9870->9870/tcp
+graphsoc-kafka       apache/kafka:4.1.1     Up 45 minutes (unhealthy)   127.0.0.1:29092->29092/tcp
+graphsoc-mongodb     mongo:8.2.3            Up 45 minutes (healthy)     127.0.0.1:27018->27017/tcp
+graphsoc-neo4j       neo4j:5.26-community   Up 38 minutes (healthy)     127.0.0.1:7475->7474/tcp, 127.0.0.1:7688->7687/tcp
+graphsoc-redis       redis:7.4-alpine       Up 45 minutes (healthy)     127.0.0.1:6380->6379/tcp

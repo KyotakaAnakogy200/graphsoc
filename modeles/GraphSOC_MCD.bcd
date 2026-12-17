@@ -1,0 +1,2707 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?PowerDesigner AppLocale="UTF16" ID="{CE536C66-E4C3-4834-9C5F-696980AB1E7B}" Label="" LastModificationDate="1795715690" Name="GraphSOC - MCD" Objects="119" Symbols="32" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" signature="CDM_DATA_MODEL_XML" version="15.1.0.2850"?>
+<!-- Veuillez ne pas modifier ce fichier -->
+
+<Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
+
+<o:RootObject Id="o1">
+<c:Children>
+<o:Model Id="o2">
+<a:ObjectID>CE536C66-E4C3-4834-9C5F-696980AB1E7B</a:ObjectID>
+<a:Name>GraphSOC - MCD</a:Name>
+<a:Code>GRAPHSOC_MCD</a:Code>
+<a:CreationDate>1795715687</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715687</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:ModelOptionsText>[ModelOptions]
+
+[ModelOptions\Conceptual options]
+CaseSensitive=No
+DisplayName=Yes
+EnableTrans=No
+EnableRequirements=No
+InfoUnique=Yes
+AllowReuse=Yes
+InfoAllowReuse=Yes
+Notation=4
+RlshUnique=Yes
+DefaultDttp=
+DomnCopyDttp=Yes
+DomnCopyChck=No
+DomnCopyRule=No
+DomnCopyExat=No
+DomnCopyMand=No
+DttpFullName=Yes
+
+[ModelOptions\Conceptual options\NamingOptionsTemplates]
+
+[ModelOptions\Conceptual options\ClssNamingOptions]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\FILO]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\FILO\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=&quot;\/:*?&lt;&gt;|&quot;
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\FILO\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_. &quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\FRMEOBJ]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\FRMEOBJ\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\FRMEOBJ\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\FRMELNK]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\FRMELNK\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\FRMELNK\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\DefaultClass]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\DefaultClass\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\DefaultClass\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\CDMPCKG]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\CDMPCKG\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\CDMPCKG\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\CDMDOMN]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\CDMDOMN\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\CDMDOMN\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\INFO]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\INFO\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\INFO\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\ENTT]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\ENTT\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\ENTT\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\IDTF]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\IDTF\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\IDTF\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\RLSH]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\RLSH\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\RLSH\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\ASSC]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\ASSC\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\ASSC\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\CDMINHR]
+
+[ModelOptions\Conceptual options\ClssNamingOptions\CDMINHR\Name]
+Template=
+MaxLen=254
+Case=M
+ValidChar=
+InvldChar=
+AllValid=Yes
+NoAccent=No
+DefaultChar=_
+Script=.convert_name(%Name%,&quot;_&quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Conceptual options\ClssNamingOptions\CDMINHR\Code]
+Template=
+MaxLen=254
+Case=U
+ValidChar=&#39;a&#39;-&#39;z&#39;,&#39;A&#39;-&#39;Z&#39;,&#39;0&#39;-&#39;9&#39;,&quot;_&quot;
+InvldChar=
+AllValid=No
+NoAccent=Yes
+DefaultChar=_
+Script=.convert_code(%Code%,&quot; &quot;)
+ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
+
+[ModelOptions\Generate]
+
+[ModelOptions\Generate\Pdm]
+CheckModel=Yes
+SaveLinks=Yes
+NameToCode=No
+BuildTrgr=No
+TablePrefix=
+RefrUpdRule=RESTRICT
+RefrDelRule=RESTRICT
+IndxPKName=%TABLE%_PK
+IndxAKName=%TABLE%_AK
+IndxFKName=%REFR%_FK
+IndxThreshold=
+ClassPrefix=
+ColnFKName=%.3:PARENT%_%COLUMN%
+ColnFKNameUse=No
+
+[ModelOptions\Generate\Oom]
+CheckModel=Yes
+SaveLinks=Yes
+NameToCode=Yes
+
+[ModelOptions\Generate\Ldm]
+CheckModel=Yes
+SaveLinks=Yes
+NameToCode=No</a:ModelOptionsText>
+<c:ConceptualDiagrams>
+<o:ConceptualDiagram Id="o3">
+<a:ObjectID>70017836-844F-4E7A-B925-7F4915439C12</a:ObjectID>
+<a:Name>MCD GraphSOC</a:Name>
+<a:Code>DIAGRAMME_1</a:Code>
+<a:CreationDate>1795715688</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715688</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DisplayPreferences>[DisplayPreferences]
+
+[DisplayPreferences\CDM]
+
+[DisplayPreferences\General]
+Adjust to text=Yes
+Snap Grid=No
+Constrain Labels=Yes
+Display Grid=No
+Show Page Delimiter=Yes
+Grid size=0
+Graphic unit=2
+Window color=255, 255, 255
+Background image=
+Background mode=8
+Watermark image=
+Watermark mode=8
+Show watermark on screen=No
+Gradient mode=0
+Gradient end color=255, 255, 255
+Show Swimlane=No
+SwimlaneVert=Yes
+TreeVert=No
+CompDark=0
+
+[DisplayPreferences\Object]
+Mode=0
+Trunc Length=80
+Word Length=80
+Word Text=!&quot;&quot;#$%&amp;&#39;()*+,-./:;&lt;=&gt;?@[\]^_`{|}~
+Shortcut IntIcon=Yes
+Shortcut IntLoct=Yes
+Shortcut IntFullPath=No
+Shortcut IntLastPackage=Yes
+Shortcut ExtIcon=Yes
+Shortcut ExtLoct=No
+Shortcut ExtFullPath=No
+Shortcut ExtLastPackage=Yes
+Shortcut ExtIncludeModl=Yes
+EObjShowStrn=Yes
+ExtendedObject.Comment=No
+ExtendedObject.IconPicture=No
+ExtendedObject_SymbolLayout=
+ELnkShowStrn=Yes
+ELnkShowName=Yes
+ExtendedLink_SymbolLayout=
+FileObject.Stereotype=No
+FileObject.DisplayName=Yes
+FileObject.LocationOrName=No
+FileObject.IconPicture=No
+FileObject.IconMode=Yes
+FileObject_SymbolLayout=
+PckgStrn=Yes
+Package.Comment=No
+Package.IconPicture=No
+Package_SymbolLayout=
+Display Model Version=Yes
+EnttAttr=Yes
+PentMode=0
+PentNb=5
+EnttDttp=Yes
+EnttDomn=Yes
+EnttShowDomn=No
+EnttMand=Yes
+EnttCIdf=Yes
+EnttKeyI=Yes
+PentStrn=Yes
+IdtfStrn=Yes
+RlshName=Yes
+RlshRole=Yes
+RlshCard=No
+RlshDmnt=Yes
+RlshStrn=Yes
+InhrName=Yes
+InhrStrn=Yes
+Entity.IconPicture=No
+Entity_SymbolLayout=
+Association.IconPicture=No
+Association_SymbolLayout=
+Inheritance.IconPicture=No
+Inheritance_SymbolLayout=
+EnttStrn=Yes
+EnttCmmt=No
+AsscStrn=Yes
+AsscCmmt=No
+AsscAttr=Yes
+AsscDttp=Yes
+AsscDomn=Yes
+AsscShowDomn=No
+AsscMand=Yes
+AsscDLim=Yes
+AsscNb=5
+PassStrn=1
+LinkRole=Yes
+LinkCard=Yes
+LinkStrn=Yes
+
+[DisplayPreferences\Symbol]
+
+[DisplayPreferences\Symbol\FRMEOBJ]
+STRNFont=Arial,8,N
+STRNFont color=0, 0, 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0, 0, 0
+LABLFont=Arial,8,N
+LABLFont color=0, 0, 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Width=6000
+Height=2000
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=64
+Brush gradient color=192 192 192
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 255 128 128
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\FRMELNK]
+CENTERFont=Arial,8,N
+CENTERFont color=0, 0, 0
+Line style=2
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 128 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\FILO]
+OBJSTRNFont=Arial,8,N
+OBJSTRNFont color=0, 0, 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0, 0, 0
+LCNMFont=Arial,8,N
+LCNMFont color=0, 0, 0
+AutoAdjustToText=Yes
+Keep aspect=Yes
+Keep center=Yes
+Keep size=No
+Width=2400
+Height=2400
+Brush color=255 255 255
+Fill Color=No
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 0 0 255
+Shadow color=192 192 192
+Shadow=-1
+
+[DisplayPreferences\Symbol\CDMPCKG]
+STRNFont=Arial,8,N
+STRNFont color=0 0 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+LABLFont=Arial,8,N
+LABLFont color=0 0 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Width=4800
+Height=3600
+Brush color=255 255 192
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=65
+Brush gradient color=255 255 255
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 178 178 178
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\ENTT]
+STRNFont=Arial,8,N
+STRNFont color=0 0 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+AttributesFont=Arial,8,N
+AttributesFont color=0 0 0
+LABLFont=Arial,8,N
+LABLFont color=0 0 0
+EntityPrimaryAttributeFont=Arial,8,U
+EntityPrimaryAttributeFont color=0 0 0
+IdentifiersFont=Arial,8,N
+IdentifiersFont color=0 0 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Width=4800
+Height=4000
+Brush color=233 202 131
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=65
+Brush gradient color=255 255 255
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 128 128 64
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\RLSH]
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+NAMAFont=Arial,8,N
+NAMAFont color=0 0 0
+Line style=2
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 128 0 64
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\ASSC]
+STRNFont=Arial,8,N
+STRNFont color=0, 0, 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0, 0, 0
+AttributesFont=Arial,8,N
+AttributesFont color=0, 0, 0
+LABLFont=Arial,8,N
+LABLFont color=0, 0, 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Width=4800
+Height=3000
+Brush color=208 208 255
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=65
+Brush gradient color=255 255 255
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 128 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\LINK]
+ROLEFont=Arial,8,N
+ROLEFont color=0, 0, 0
+CARDFont=Arial,8,N
+CARDFont color=0, 0, 0
+Line style=2
+Pen=1 0 128 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\CDMINHR]
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+AutoAdjustToText=No
+Keep aspect=No
+Keep center=No
+Keep size=Yes
+Width=1575
+Height=1000
+Brush color=233 202 131
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=65
+Brush gradient color=255 255 255
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 128 0 0
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\LINH]
+Line style=2
+Pen=1 0 128 0 0
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\USRDEPD]
+OBJXSTRFont=Arial,8,N
+OBJXSTRFont color=0 0 0
+Line style=2
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=2 0 128 0 64
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\Free Symbol]
+Free TextFont=Arial,8,N
+Free TextFont color=0 0 0
+Line style=2
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 128 0 0
+Shadow color=192 192 192
+Shadow=0</a:DisplayPreferences>
+<a:PaperSize>(8268, 11693)</a:PaperSize>
+<a:PageMargins>((315,354), (433,354))</a:PageMargins>
+<a:PageOrientation>1</a:PageOrientation>
+<a:PaperSource>7</a:PaperSource>
+<c:Symbols>
+<o:AssociationLinkSymbol Id="o4">
+<a:Rect>((-34000,9999), (-18000,11173))</a:Rect>
+<a:ListOfPoints>((-34000,9999),(-18000,9999))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o5"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o6"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o7"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o8">
+<a:Rect>((-18000,8825), (-2000,10099))</a:Rect>
+<a:ListOfPoints>((-2000,9999),(-18000,9999))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o9"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o6"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o10"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o11">
+<a:Rect>((-2000,-2000), (-276,10000))</a:Rect>
+<a:ListOfPoints>((-2000,10000),(-2000,-2000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o9"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o12"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o13"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o14">
+<a:Rect>((-3724,-14000), (-1900,-2000))</a:Rect>
+<a:ListOfPoints>((-2000,-14000),(-2000,-2000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o15"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o12"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o16"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o17">
+<a:Rect>((-18000,-14511), (-1850,-13337))</a:Rect>
+<a:ListOfPoints>((-1850,-13925),(-18000,-13925))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o15"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o18"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o19"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o20">
+<a:Rect>((-34000,-14586), (-18000,-13412))</a:Rect>
+<a:ListOfPoints>((-34000,-14000),(-18000,-14000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o21"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o18"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o22"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o23">
+<a:Rect>((-1850,-14511), (13000,-13337))</a:Rect>
+<a:ListOfPoints>((-1850,-13925),(13000,-13925))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o15"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o24"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o25"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o26">
+<a:Rect>((13000,-15173), (28000,-13900))</a:Rect>
+<a:ListOfPoints>((28000,-14000),(13000,-14000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o27"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o24"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o28"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o29">
+<a:SourceTextOffset>(-2400, 0)</a:SourceTextOffset>
+<a:Rect>((22000,-28000), (29874,-13850))</a:Rect>
+<a:ListOfPoints>((22000,-14000),(22000,-28000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o27"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o30"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o31"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o32">
+<a:SourceTextOffset>(-2400, 1800)</a:SourceTextOffset>
+<a:Rect>((22000,-40000), (28000,-28000))</a:Rect>
+<a:ListOfPoints>((22000,-28000),(22000,-40000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o33"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o30"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o34"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o35">
+<a:SourceTextOffset>(3000, 0)</a:SourceTextOffset>
+<a:Rect>((28300,-28000), (34000,-13700))</a:Rect>
+<a:ListOfPoints>((34000,-14000),(34000,-28000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o27"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o36"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o37"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o38">
+<a:SourceTextOffset>(3000, 1800)</a:SourceTextOffset>
+<a:Rect>((26426,-39850), (34000,-28000))</a:Rect>
+<a:ListOfPoints>((34000,-28000),(34000,-40000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o33"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o36"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o39"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o40">
+<a:Rect>((26276,-62000), (28100,-51000))</a:Rect>
+<a:ListOfPoints>((28000,-62000),(28000,-51000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o41"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o42"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o43"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o44">
+<a:Rect>((28150,-51000), (29874,-39700))</a:Rect>
+<a:ListOfPoints>((28150,-39700),(28150,-51000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o33"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o42"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o45"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o46">
+<a:Rect>((-12000,-40000), (8000,-38825))</a:Rect>
+<a:ListOfPoints>((-12000,-40000),(8000,-40000))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o47"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o48"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o49"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:AssociationLinkSymbol Id="o50">
+<a:Rect>((8000,-41023), (28300,-39750))</a:Rect>
+<a:ListOfPoints>((28300,-39850),(8000,-39850))</a:ListOfPoints>
+<a:CornerStyle>2</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>ROLE 0 Arial,8,N
+CARD 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:EntitySymbol Ref="o33"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:AssociationSymbol Ref="o48"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:AssociationLink Ref="o51"/>
+</c:Object>
+</o:AssociationLinkSymbol>
+<o:EntitySymbol Id="o5">
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-43165,7116), (-24835,12883))</a:Rect>
+<a:LineColor>4227200</a:LineColor>
+<a:FillColor>8637161</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N
+EntityPrimaryAttribute 0 Arial,8,U
+Identifiers 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Entity Ref="o52"/>
+</c:Object>
+</o:EntitySymbol>
+<o:AssociationSymbol Id="o6">
+<a:Rect>((-20400,8240), (-15601,11759))</a:Rect>
+<a:LineColor>16744576</a:LineColor>
+<a:FillColor>16765136</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Association Ref="o53"/>
+</c:Object>
+</o:AssociationSymbol>
+<o:EntitySymbol Id="o9">
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-11821,6143), (7821,13857))</a:Rect>
+<a:LineColor>4227200</a:LineColor>
+<a:FillColor>8637161</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N
+EntityPrimaryAttribute 0 Arial,8,U
+Identifiers 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Entity Ref="o54"/>
+</c:Object>
+</o:EntitySymbol>
+<o:AssociationSymbol Id="o12">
+<a:Rect>((-5055,-3760), (1054,-241))</a:Rect>
+<a:LineColor>16744576</a:LineColor>
+<a:FillColor>16765136</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Association Ref="o55"/>
+</c:Object>
+</o:AssociationSymbol>
+<o:EntitySymbol Id="o21">
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-43474,-16884), (-24526,-11117))</a:Rect>
+<a:LineColor>4227200</a:LineColor>
+<a:FillColor>8637161</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N
+EntityPrimaryAttribute 0 Arial,8,U
+Identifiers 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Entity Ref="o56"/>
+</c:Object>
+</o:EntitySymbol>
+<o:AssociationSymbol Id="o18">
+<a:Rect>((-22703,-15500), (-13297,-12501))</a:Rect>
+<a:LineColor>16744576</a:LineColor>
+<a:FillColor>16765136</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Association Ref="o57"/>
+</c:Object>
+</o:AssociationSymbol>
+<o:EntitySymbol Id="o15">
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-11937,-18344), (7937,-9656))</a:Rect>
+<a:LineColor>4227200</a:LineColor>
+<a:FillColor>8637161</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N
+EntityPrimaryAttribute 0 Arial,8,U
+Identifiers 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Entity Ref="o58"/>
+</c:Object>
+</o:EntitySymbol>
+<o:AssociationSymbol Id="o24">
+<a:Rect>((9722,-15760), (16279,-12241))</a:Rect>
+<a:LineColor>16744576</a:LineColor>
+<a:FillColor>16765136</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Association Ref="o59"/>
+</c:Object>
+</o:AssociationSymbol>
+<o:EntitySymbol Id="o27">
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((19377,-19318), (36624,-8683))</a:Rect>
+<a:LineColor>4227200</a:LineColor>
+<a:FillColor>8637161</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N
+EntityPrimaryAttribute 0 Arial,8,U
+Identifiers 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Entity Ref="o60"/>
+</c:Object>
+</o:EntitySymbol>
+<o:AssociationSymbol Id="o30">
+<a:Rect>((19601,-29760), (24400,-26241))</a:Rect>
+<a:LineColor>16744576</a:LineColor>
+<a:FillColor>16765136</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Association Ref="o61"/>
+</c:Object>
+</o:AssociationSymbol>
+<o:AssociationSymbol Id="o36">
+<a:Rect>((31396,-29760), (36605,-26241))</a:Rect>
+<a:LineColor>16744576</a:LineColor>
+<a:FillColor>16765136</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Association Ref="o62"/>
+</c:Object>
+</o:AssociationSymbol>
+<o:EntitySymbol Id="o47">
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-20778,-43857), (-3222,-36143))</a:Rect>
+<a:LineColor>4227200</a:LineColor>
+<a:FillColor>8637161</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N
+EntityPrimaryAttribute 0 Arial,8,U
+Identifiers 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Entity Ref="o63"/>
+</c:Object>
+</o:EntitySymbol>
+<o:AssociationSymbol Id="o48">
+<a:Rect>((5453,-41760), (10547,-38241))</a:Rect>
+<a:LineColor>16744576</a:LineColor>
+<a:FillColor>16765136</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Association Ref="o64"/>
+</c:Object>
+</o:AssociationSymbol>
+<o:EntitySymbol Id="o33">
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((18141,-43370), (37860,-36630))</a:Rect>
+<a:LineColor>4227200</a:LineColor>
+<a:FillColor>8637161</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N
+EntityPrimaryAttribute 0 Arial,8,U
+Identifiers 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Entity Ref="o65"/>
+</c:Object>
+</o:EntitySymbol>
+<o:AssociationSymbol Id="o42">
+<a:Rect>((20685,-52500), (35316,-49501))</a:Rect>
+<a:LineColor>16744576</a:LineColor>
+<a:FillColor>16765136</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Association Ref="o66"/>
+</c:Object>
+</o:AssociationSymbol>
+<o:EntitySymbol Id="o41">
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((19299,-65370), (36701,-58630))</a:Rect>
+<a:LineColor>4227200</a:LineColor>
+<a:FillColor>8637161</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+Attributes 0 Arial,8,N
+LABL 0 Arial,8,N
+EntityPrimaryAttribute 0 Arial,8,U
+Identifiers 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:Entity Ref="o67"/>
+</c:Object>
+</o:EntitySymbol>
+</c:Symbols>
+</o:ConceptualDiagram>
+</c:ConceptualDiagrams>
+<c:DefaultDiagram>
+<o:ConceptualDiagram Ref="o3"/>
+</c:DefaultDiagram>
+<c:Entities>
+<o:Entity Id="o52">
+<a:ObjectID>7CF16B4E-324D-4D60-978E-BE4F4E588367</a:ObjectID>
+<a:Name>ANALYSTE</a:Name>
+<a:Code>ANALYSTE</a:Code>
+<a:CreationDate>1795715688</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715688</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifiers>
+<o:Identifier Id="o68">
+<a:ObjectID>3801E1E4-A101-4A50-A8F3-1145F47D73A0</a:ObjectID>
+<a:Name>Identifiant_1</a:Name>
+<a:Code>IDENTIFIANT_1</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifier.Attributes>
+<o:EntityAttribute Ref="o69"/>
+</c:Identifier.Attributes>
+</o:Identifier>
+</c:Identifiers>
+<c:PrimaryIdentifier>
+<o:Identifier Ref="o68"/>
+</c:PrimaryIdentifier>
+<c:Attributes>
+<o:EntityAttribute Id="o69">
+<a:ObjectID>69F0AB16-084C-4461-941F-C82793346572</a:ObjectID>
+<a:CreationDate>1795715688</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715688</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:BaseAttribute.Mandatory>1</a:BaseAttribute.Mandatory>
+<c:DataItem>
+<o:DataItem Ref="o70"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o71">
+<a:ObjectID>3A0E7842-CA72-42C4-B55B-3B8994E16D00</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o72"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o73">
+<a:ObjectID>A3C51FE0-750C-43A4-B3E9-8A665D3A427B</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o74"/>
+</c:DataItem>
+</o:EntityAttribute>
+</c:Attributes>
+</o:Entity>
+<o:Entity Id="o54">
+<a:ObjectID>6C451393-5899-4194-93FC-B93F57CE7513</a:ObjectID>
+<a:Name>INCIDENT</a:Name>
+<a:Code>INCIDENT</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifiers>
+<o:Identifier Id="o75">
+<a:ObjectID>9E093373-603A-4F63-9B80-A25DCFCB588F</a:ObjectID>
+<a:Name>Identifiant_1</a:Name>
+<a:Code>IDENTIFIANT_1</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifier.Attributes>
+<o:EntityAttribute Ref="o76"/>
+</c:Identifier.Attributes>
+</o:Identifier>
+</c:Identifiers>
+<c:PrimaryIdentifier>
+<o:Identifier Ref="o75"/>
+</c:PrimaryIdentifier>
+<c:Attributes>
+<o:EntityAttribute Id="o76">
+<a:ObjectID>54CFB067-4398-4C56-8B30-86142C161A59</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:BaseAttribute.Mandatory>1</a:BaseAttribute.Mandatory>
+<c:DataItem>
+<o:DataItem Ref="o77"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o78">
+<a:ObjectID>F4B7865D-B9B7-49DC-82D2-22C592D853F5</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o79"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o80">
+<a:ObjectID>A862C8D3-82FE-4A81-9C46-489B4A852ACA</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o81"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o82">
+<a:ObjectID>0DA70E94-2E01-4755-A2F1-FCE8DCA5C79F</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o83"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o84">
+<a:ObjectID>A77C8B1B-D538-4074-905E-595170B6182B</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o85"/>
+</c:DataItem>
+</o:EntityAttribute>
+</c:Attributes>
+</o:Entity>
+<o:Entity Id="o58">
+<a:ObjectID>82A42F9F-D304-4113-A5CF-BBE5FAE7DA71</a:ObjectID>
+<a:Name>ALERTE</a:Name>
+<a:Code>ALERTE</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifiers>
+<o:Identifier Id="o86">
+<a:ObjectID>4520AB9A-0099-44F1-B064-5E902673A10F</a:ObjectID>
+<a:Name>Identifiant_1</a:Name>
+<a:Code>IDENTIFIANT_1</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifier.Attributes>
+<o:EntityAttribute Ref="o87"/>
+</c:Identifier.Attributes>
+</o:Identifier>
+</c:Identifiers>
+<c:PrimaryIdentifier>
+<o:Identifier Ref="o86"/>
+</c:PrimaryIdentifier>
+<c:Attributes>
+<o:EntityAttribute Id="o87">
+<a:ObjectID>FF3F5762-4090-4872-8C75-D7040881B474</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:BaseAttribute.Mandatory>1</a:BaseAttribute.Mandatory>
+<c:DataItem>
+<o:DataItem Ref="o88"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o89">
+<a:ObjectID>285AAB59-CA4A-42C3-9543-1E8F039983D2</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o90"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o91">
+<a:ObjectID>8FFA1343-E6A5-4348-90C3-72C1DC4E3B3E</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o92"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o93">
+<a:ObjectID>03E683B8-167A-4E32-A0C0-EE4B0C5434FC</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o94"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o95">
+<a:ObjectID>BCBEBCCA-CD76-4BC0-8222-240CABA498D2</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o96"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o97">
+<a:ObjectID>EFEED56D-D6D9-4558-987B-9D651F19CA3A</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o98"/>
+</c:DataItem>
+</o:EntityAttribute>
+</c:Attributes>
+</o:Entity>
+<o:Entity Id="o56">
+<a:ObjectID>5562D35E-B19B-4145-A123-447A658BF445</a:ObjectID>
+<a:Name>TECHNIQUE</a:Name>
+<a:Code>TECHNIQUE</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifiers>
+<o:Identifier Id="o99">
+<a:ObjectID>0027CF96-C20A-4EA6-8865-98D5140AF2EF</a:ObjectID>
+<a:Name>Identifiant_1</a:Name>
+<a:Code>IDENTIFIANT_1</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifier.Attributes>
+<o:EntityAttribute Ref="o100"/>
+</c:Identifier.Attributes>
+</o:Identifier>
+</c:Identifiers>
+<c:PrimaryIdentifier>
+<o:Identifier Ref="o99"/>
+</c:PrimaryIdentifier>
+<c:Attributes>
+<o:EntityAttribute Id="o100">
+<a:ObjectID>25329A8A-B33C-4CB8-8021-CD3A9D4EE362</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:BaseAttribute.Mandatory>1</a:BaseAttribute.Mandatory>
+<c:DataItem>
+<o:DataItem Ref="o101"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o102">
+<a:ObjectID>219E2D5F-8012-4D8A-B1B8-6A5B8F435482</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o72"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o103">
+<a:ObjectID>165C3D6E-749C-478E-BBC8-D45F9D6868D8</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o104"/>
+</c:DataItem>
+</o:EntityAttribute>
+</c:Attributes>
+</o:Entity>
+<o:Entity Id="o60">
+<a:ObjectID>A4B5B09B-B755-42F5-98E0-07CEB5353CD3</a:ObjectID>
+<a:Name>FLUX</a:Name>
+<a:Code>FLUX</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifiers>
+<o:Identifier Id="o105">
+<a:ObjectID>D070F6A0-0BB2-4E74-92C8-43B5A1E109D3</a:ObjectID>
+<a:Name>Identifiant_1</a:Name>
+<a:Code>IDENTIFIANT_1</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifier.Attributes>
+<o:EntityAttribute Ref="o106"/>
+</c:Identifier.Attributes>
+</o:Identifier>
+</c:Identifiers>
+<c:PrimaryIdentifier>
+<o:Identifier Ref="o105"/>
+</c:PrimaryIdentifier>
+<c:Attributes>
+<o:EntityAttribute Id="o106">
+<a:ObjectID>F2CEC446-9BF9-472B-B013-6CD858FF2B4A</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:BaseAttribute.Mandatory>1</a:BaseAttribute.Mandatory>
+<c:DataItem>
+<o:DataItem Ref="o107"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o108">
+<a:ObjectID>B58EC5A1-DA3D-473E-8871-15B17F436BAC</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o109"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o110">
+<a:ObjectID>9012357D-15AB-4F74-B616-029EC6F27D95</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o111"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o112">
+<a:ObjectID>501BCFA8-5039-4E0E-A4D8-57BABA53DEA3</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o113"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o114">
+<a:ObjectID>298BF0A1-50AD-431E-A5BB-1F9A24F46C05</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o115"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o116">
+<a:ObjectID>392E6020-CBB9-4477-B5DE-C6777132FE6D</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o117"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o118">
+<a:ObjectID>34593769-5088-4EDD-BB17-2170FA1F2516</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o119"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o120">
+<a:ObjectID>77C486B7-DFFD-4909-BCC3-5DB472B9C113</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o121"/>
+</c:DataItem>
+</o:EntityAttribute>
+</c:Attributes>
+</o:Entity>
+<o:Entity Id="o65">
+<a:ObjectID>B0C10B55-D570-4A5B-B150-96483B38A6D4</a:ObjectID>
+<a:Name>ADRESSE_IP</a:Name>
+<a:Code>ADRESSE_IP</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifiers>
+<o:Identifier Id="o122">
+<a:ObjectID>3AE3109E-4D44-44E5-BBD0-81EEB414AA44</a:ObjectID>
+<a:Name>Identifiant_1</a:Name>
+<a:Code>IDENTIFIANT_1</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifier.Attributes>
+<o:EntityAttribute Ref="o123"/>
+</c:Identifier.Attributes>
+</o:Identifier>
+</c:Identifiers>
+<c:PrimaryIdentifier>
+<o:Identifier Ref="o122"/>
+</c:PrimaryIdentifier>
+<c:Attributes>
+<o:EntityAttribute Id="o123">
+<a:ObjectID>22F0D1A6-90C1-402A-BA0E-B378F50AF9E5</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:BaseAttribute.Mandatory>1</a:BaseAttribute.Mandatory>
+<c:DataItem>
+<o:DataItem Ref="o124"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o125">
+<a:ObjectID>06519903-882B-4DA7-AF63-122F858C6CAE</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o126"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o127">
+<a:ObjectID>F2517CB0-150F-4A56-BC00-5A1B648FF6A3</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o128"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o129">
+<a:ObjectID>FF4E60C5-648E-42EE-A280-1DD2C89F2EE6</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o130"/>
+</c:DataItem>
+</o:EntityAttribute>
+</c:Attributes>
+</o:Entity>
+<o:Entity Id="o67">
+<a:ObjectID>97D27BAD-C25D-4F6D-9169-1498951C9669</a:ObjectID>
+<a:Name>HOTE</a:Name>
+<a:Code>HOTE</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifiers>
+<o:Identifier Id="o131">
+<a:ObjectID>98FFF3DE-ADF9-4BF4-946A-46D37F64A13F</a:ObjectID>
+<a:Name>Identifiant_1</a:Name>
+<a:Code>IDENTIFIANT_1</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifier.Attributes>
+<o:EntityAttribute Ref="o132"/>
+</c:Identifier.Attributes>
+</o:Identifier>
+</c:Identifiers>
+<c:PrimaryIdentifier>
+<o:Identifier Ref="o131"/>
+</c:PrimaryIdentifier>
+<c:Attributes>
+<o:EntityAttribute Id="o132">
+<a:ObjectID>B23F3A9D-4B96-44BA-A587-B276E38B2018</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:BaseAttribute.Mandatory>1</a:BaseAttribute.Mandatory>
+<c:DataItem>
+<o:DataItem Ref="o133"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o134">
+<a:ObjectID>793E34E1-BD05-4B93-85C8-3EA3B1C8E2E0</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o135"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o136">
+<a:ObjectID>FF1F6C4A-C093-4606-8632-A1C99BFD7006</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o137"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o138">
+<a:ObjectID>9716C56C-6996-4879-9E7F-3B62D00E0625</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o139"/>
+</c:DataItem>
+</o:EntityAttribute>
+</c:Attributes>
+</o:Entity>
+<o:Entity Id="o63">
+<a:ObjectID>B5BD61FB-1157-4EA0-9137-B44ACF03BEE1</a:ObjectID>
+<a:Name>IOC</a:Name>
+<a:Code>IOC</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifiers>
+<o:Identifier Id="o140">
+<a:ObjectID>606108A2-DE08-4893-A5E2-2524C970FD09</a:ObjectID>
+<a:Name>Identifiant_1</a:Name>
+<a:Code>IDENTIFIANT_1</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Identifier.Attributes>
+<o:EntityAttribute Ref="o141"/>
+</c:Identifier.Attributes>
+</o:Identifier>
+</c:Identifiers>
+<c:PrimaryIdentifier>
+<o:Identifier Ref="o140"/>
+</c:PrimaryIdentifier>
+<c:Attributes>
+<o:EntityAttribute Id="o141">
+<a:ObjectID>54C9B106-3070-42E2-9C53-2945ABBA6581</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:BaseAttribute.Mandatory>1</a:BaseAttribute.Mandatory>
+<c:DataItem>
+<o:DataItem Ref="o142"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o143">
+<a:ObjectID>653F3DAE-F669-4575-87A8-B935415DCB3D</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o144"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o145">
+<a:ObjectID>1FD91569-61BF-4E78-92C7-16EEBDD54D4D</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o146"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o147">
+<a:ObjectID>381CD4D0-A806-4042-826F-A045B3F75B9F</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o148"/>
+</c:DataItem>
+</o:EntityAttribute>
+<o:EntityAttribute Id="o149">
+<a:ObjectID>212F36CA-67A6-4C44-A9B8-B1A525AAD43F</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o150"/>
+</c:DataItem>
+</o:EntityAttribute>
+</c:Attributes>
+</o:Entity>
+</c:Entities>
+<c:DataItems>
+<o:DataItem Id="o70">
+<a:ObjectID>A91CDA3E-E809-43D0-8661-85A9BF03B313</a:ObjectID>
+<a:Name>id_analyste</a:Name>
+<a:Code>id_analyste</a:Code>
+<a:CreationDate>1795715688</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715688</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>I</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o72">
+<a:ObjectID>382BE80F-1171-4E01-80B6-BDE737184876</a:ObjectID>
+<a:Name>nom</a:Name>
+<a:Code>nom</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA100</a:DataType>
+<a:Length>100</a:Length>
+</o:DataItem>
+<o:DataItem Id="o74">
+<a:ObjectID>DD62F99E-F174-4A9C-A26F-0C339ADF3A51</a:ObjectID>
+<a:Name>role</a:Name>
+<a:Code>role</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA30</a:DataType>
+<a:Length>30</a:Length>
+</o:DataItem>
+<o:DataItem Id="o77">
+<a:ObjectID>65D7286E-E1C0-4DF5-9C7E-9FE6960AEBAD</a:ObjectID>
+<a:Name>id_incident</a:Name>
+<a:Code>id_incident</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>I</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o79">
+<a:ObjectID>2A70AC15-1068-4C7A-B095-AFA1DBDC720E</a:ObjectID>
+<a:Name>titre</a:Name>
+<a:Code>titre</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA100</a:DataType>
+<a:Length>100</a:Length>
+</o:DataItem>
+<o:DataItem Id="o81">
+<a:ObjectID>C7FAE444-9D09-4612-AE32-687D2FAD9A25</a:ObjectID>
+<a:Name>statut</a:Name>
+<a:Code>statut</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA20</a:DataType>
+<a:Length>20</a:Length>
+</o:DataItem>
+<o:DataItem Id="o83">
+<a:ObjectID>5D0A46F0-AC2D-415C-AA63-C70C059206C1</a:ObjectID>
+<a:Name>date_ouverture</a:Name>
+<a:Code>date_ouverture</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>DT</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o85">
+<a:ObjectID>B2ECDF03-0B7D-47E1-861F-01A89165786E</a:ObjectID>
+<a:Name>date_cloture</a:Name>
+<a:Code>date_cloture</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>DT</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o88">
+<a:ObjectID>F67F3C16-3E80-44CA-AF43-214DAD695C53</a:ObjectID>
+<a:Name>id_alerte</a:Name>
+<a:Code>id_alerte</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA36</a:DataType>
+<a:Length>36</a:Length>
+</o:DataItem>
+<o:DataItem Id="o90">
+<a:ObjectID>7BDE0650-88E3-410D-A5BF-F56C40B7B833</a:ObjectID>
+<a:Name>date_alerte</a:Name>
+<a:Code>date_alerte</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>DT</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o92">
+<a:ObjectID>EF01B0F5-6ABD-4474-BA75-4E370C5EBE2A</a:ObjectID>
+<a:Name>gravite</a:Name>
+<a:Code>gravite</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA10</a:DataType>
+<a:Length>10</a:Length>
+</o:DataItem>
+<o:DataItem Id="o94">
+<a:ObjectID>600B1705-561F-43B1-97FC-D60DA5756FB6</a:ObjectID>
+<a:Name>score</a:Name>
+<a:Code>score</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>F</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o96">
+<a:ObjectID>5741750D-8A6A-4658-9398-08544FCFB22B</a:ObjectID>
+<a:Name>source_detection</a:Name>
+<a:Code>source_detection</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA20</a:DataType>
+<a:Length>20</a:Length>
+</o:DataItem>
+<o:DataItem Id="o98">
+<a:ObjectID>70795F27-8F08-4428-B5B0-A7CD8EFEC80F</a:ObjectID>
+<a:Name>verdict</a:Name>
+<a:Code>verdict</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA20</a:DataType>
+<a:Length>20</a:Length>
+</o:DataItem>
+<o:DataItem Id="o101">
+<a:ObjectID>2EBC343D-5AAA-49D8-8690-D97652E29820</a:ObjectID>
+<a:Name>id_technique</a:Name>
+<a:Code>id_technique</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA10</a:DataType>
+<a:Length>10</a:Length>
+</o:DataItem>
+<o:DataItem Id="o104">
+<a:ObjectID>17503CD0-AE95-442F-B52F-4F932A0F0EC7</a:ObjectID>
+<a:Name>tactique</a:Name>
+<a:Code>tactique</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA40</a:DataType>
+<a:Length>40</a:Length>
+</o:DataItem>
+<o:DataItem Id="o107">
+<a:ObjectID>650EAEDD-1855-4B28-9194-4A91ACDA862D</a:ObjectID>
+<a:Name>id_flux</a:Name>
+<a:Code>id_flux</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA36</a:DataType>
+<a:Length>36</a:Length>
+</o:DataItem>
+<o:DataItem Id="o109">
+<a:ObjectID>75D6D595-612C-4203-9243-60C5D80EEDB6</a:ObjectID>
+<a:Name>debut</a:Name>
+<a:Code>debut</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>DT</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o111">
+<a:ObjectID>14E6EF50-3385-4523-94E3-8B54856B399F</a:ObjectID>
+<a:Name>duree_ms</a:Name>
+<a:Code>duree_ms</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>I</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o113">
+<a:ObjectID>12CBF2E3-84B6-48EB-B555-DA3379011D07</a:ObjectID>
+<a:Name>protocole</a:Name>
+<a:Code>protocole</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA10</a:DataType>
+<a:Length>10</a:Length>
+</o:DataItem>
+<o:DataItem Id="o115">
+<a:ObjectID>FD36C39E-5CDE-41B0-B01C-93C045064A16</a:ObjectID>
+<a:Name>port_dst</a:Name>
+<a:Code>port_dst</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>I</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o117">
+<a:ObjectID>B74A2E21-FAC8-4F0D-846F-923D27A3B4D3</a:ObjectID>
+<a:Name>octets</a:Name>
+<a:Code>octets</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>I</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o119">
+<a:ObjectID>02EB23A6-2A9E-4B41-BF3E-EEF54C2213CC</a:ObjectID>
+<a:Name>paquets</a:Name>
+<a:Code>paquets</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>I</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o121">
+<a:ObjectID>FAE824E5-F579-45B3-82FB-D9D6896B45F0</a:ObjectID>
+<a:Name>etiquette</a:Name>
+<a:Code>etiquette</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA30</a:DataType>
+<a:Length>30</a:Length>
+</o:DataItem>
+<o:DataItem Id="o124">
+<a:ObjectID>B9D06234-669B-4537-B7EE-339AD0C3FA3E</a:ObjectID>
+<a:Name>ip</a:Name>
+<a:Code>ip</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA45</a:DataType>
+<a:Length>45</a:Length>
+</o:DataItem>
+<o:DataItem Id="o126">
+<a:ObjectID>0AFE7921-2768-447F-B8FF-85DBF5BFBD9C</a:ObjectID>
+<a:Name>type_ip</a:Name>
+<a:Code>type_ip</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA10</a:DataType>
+<a:Length>10</a:Length>
+</o:DataItem>
+<o:DataItem Id="o128">
+<a:ObjectID>72300999-9BB5-4A9C-9C61-FEBA00E2D2F2</a:ObjectID>
+<a:Name>pays</a:Name>
+<a:Code>pays</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>A2</a:DataType>
+<a:Length>2</a:Length>
+</o:DataItem>
+<o:DataItem Id="o130">
+<a:ObjectID>637CFB84-FAD6-410C-9A9B-87B158CE97EE</a:ObjectID>
+<a:Name>score_reputation</a:Name>
+<a:Code>score_reputation</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>SI</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o133">
+<a:ObjectID>8A29C56D-0FBF-4170-B0DE-B46BADA53125</a:ObjectID>
+<a:Name>id_hote</a:Name>
+<a:Code>id_hote</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>I</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o135">
+<a:ObjectID>CED9EAD2-ADE5-419B-A000-462F16959674</a:ObjectID>
+<a:Name>nom_hote</a:Name>
+<a:Code>nom_hote</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA60</a:DataType>
+<a:Length>60</a:Length>
+</o:DataItem>
+<o:DataItem Id="o137">
+<a:ObjectID>6357FF91-E728-45D0-AD3D-724AAB74FCBD</a:ObjectID>
+<a:Name>systeme</a:Name>
+<a:Code>systeme</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA40</a:DataType>
+<a:Length>40</a:Length>
+</o:DataItem>
+<o:DataItem Id="o139">
+<a:ObjectID>5C1D8314-6C77-4235-B799-1D50079C8A72</a:ObjectID>
+<a:Name>criticite</a:Name>
+<a:Code>criticite</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA10</a:DataType>
+<a:Length>10</a:Length>
+</o:DataItem>
+<o:DataItem Id="o142">
+<a:ObjectID>114716C5-45CA-4708-95A8-8B249D37E8A3</a:ObjectID>
+<a:Name>id_ioc</a:Name>
+<a:Code>id_ioc</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA36</a:DataType>
+<a:Length>36</a:Length>
+</o:DataItem>
+<o:DataItem Id="o144">
+<a:ObjectID>E5ABAEBB-A613-4DF8-90B9-9512D6C20943</a:ObjectID>
+<a:Name>type_ioc</a:Name>
+<a:Code>type_ioc</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA20</a:DataType>
+<a:Length>20</a:Length>
+</o:DataItem>
+<o:DataItem Id="o146">
+<a:ObjectID>2B225738-BED1-4B51-AD67-2114364CFC1D</a:ObjectID>
+<a:Name>valeur</a:Name>
+<a:Code>valeur</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA255</a:DataType>
+<a:Length>255</a:Length>
+</o:DataItem>
+<o:DataItem Id="o148">
+<a:ObjectID>21AAD085-1938-4A8E-9E49-10CF5F82365F</a:ObjectID>
+<a:Name>source</a:Name>
+<a:Code>source</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>VA40</a:DataType>
+<a:Length>40</a:Length>
+</o:DataItem>
+<o:DataItem Id="o150">
+<a:ObjectID>6AA3D280-D3FB-4C5E-8305-3E1E6C961591</a:ObjectID>
+<a:Name>date_vue</a:Name>
+<a:Code>date_vue</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>DT</a:DataType>
+</o:DataItem>
+<o:DataItem Id="o151">
+<a:ObjectID>73D8ADC4-5805-4026-BD87-E15DF65E3EF6</a:ObjectID>
+<a:Name>date_debut</a:Name>
+<a:Code>date_debut</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:DataType>DT</a:DataType>
+</o:DataItem>
+</c:DataItems>
+<c:Associations>
+<o:Association Id="o53">
+<a:ObjectID>C16856DF-AA9D-411C-BC6D-05CDCE273BF8</a:ObjectID>
+<a:Name>Traiter</a:Name>
+<a:Code>TRAITER</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+</o:Association>
+<o:Association Id="o55">
+<a:ObjectID>9A791CB8-A315-4AAC-963F-F42CFB6CCA7F</a:ObjectID>
+<a:Name>Regrouper</a:Name>
+<a:Code>REGROUPER</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+</o:Association>
+<o:Association Id="o57">
+<a:ObjectID>31085B18-98BA-4340-9476-358FC0EA7876</a:ObjectID>
+<a:Name>Correspondre</a:Name>
+<a:Code>CORRESPONDRE</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+</o:Association>
+<o:Association Id="o59">
+<a:ObjectID>F78472F2-1AFB-4F04-824F-A1D946EBC0A4</a:ObjectID>
+<a:Name>Declencher</a:Name>
+<a:Code>DECLENCHER</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+</o:Association>
+<o:Association Id="o61">
+<a:ObjectID>32BBD77C-C886-4DC6-870D-037BF7D0095F</a:ObjectID>
+<a:Name>Emettre</a:Name>
+<a:Code>EMETTRE</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+</o:Association>
+<o:Association Id="o62">
+<a:ObjectID>F3EC1D6D-3535-43AA-8B2D-B24EAFEE4EAE</a:ObjectID>
+<a:Name>Recevoir</a:Name>
+<a:Code>RECEVOIR</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+</o:Association>
+<o:Association Id="o66">
+<a:ObjectID>365C4007-56E6-4D66-8A28-7A6DBD9EAB93</a:ObjectID>
+<a:Name>Attribuer</a:Name>
+<a:Code>ATTRIBUER</a:Code>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:Attributes>
+<o:AssociationAttribute Id="o152">
+<a:ObjectID>9ADC7788-8CC2-4CB2-A5EB-09FC8E197468</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<c:DataItem>
+<o:DataItem Ref="o151"/>
+</c:DataItem>
+</o:AssociationAttribute>
+</c:Attributes>
+</o:Association>
+<o:Association Id="o64">
+<a:ObjectID>36451AC4-7993-49DF-A2DF-93274FEB2DA3</a:ObjectID>
+<a:Name>Signaler</a:Name>
+<a:Code>SIGNALER</a:Code>
+<a:CreationDate>1795715690</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715690</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+</o:Association>
+</c:Associations>
+<c:AssociationsLinks>
+<o:AssociationLink Id="o7">
+<a:ObjectID>3330EA70-13A7-4242-B3A6-5093731959D6</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o53"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o52"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o10">
+<a:ObjectID>0B008EAA-24C4-4713-B750-A4571AADFB25</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>1,1</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o53"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o54"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o13">
+<a:ObjectID>CAE4E46B-F6CF-429F-A9D8-1D4943E9C183</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>1,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o55"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o54"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o16">
+<a:ObjectID>64C2B98A-95A2-4D93-99A6-EEA0A38A4B9F</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,1</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o55"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o58"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o19">
+<a:ObjectID>41228CB4-7E49-4011-98DB-0D8A99637B93</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o57"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o58"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o22">
+<a:ObjectID>CE27EF12-745E-44F5-8086-420844ED7D9E</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o57"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o56"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o25">
+<a:ObjectID>BB25AF25-4650-4D3C-B052-B4CEDF4AA4DA</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>1,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o59"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o58"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o28">
+<a:ObjectID>F1E76C29-4F99-48CB-BEA3-05E6A4DFDDA7</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o59"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o60"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o31">
+<a:ObjectID>3446ABED-EC05-46C0-88F9-04C26519DD83</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>1,1</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o61"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o60"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o34">
+<a:ObjectID>4CC71A94-49BD-4E2E-A9C7-3EB80F8F6A24</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o61"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o65"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o37">
+<a:ObjectID>C057AB65-5A4A-44A7-A7F8-717BCCA1DD49</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>1,1</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o62"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o60"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o39">
+<a:ObjectID>5A329047-6DAF-4BF0-B0B9-31160113FB0F</a:ObjectID>
+<a:CreationDate>1795715689</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715689</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o62"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o65"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o43">
+<a:ObjectID>46102B6B-61EB-4F5B-8242-97AADA6DAEDD</a:ObjectID>
+<a:CreationDate>1795715690</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715690</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>1,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o66"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o67"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o45">
+<a:ObjectID>0E5568DE-43B1-40D2-9BCA-1271F10E25E2</a:ObjectID>
+<a:CreationDate>1795715690</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715690</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,1</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o66"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o65"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o49">
+<a:ObjectID>2FDBA74B-B2FE-4360-8B69-24A39AFF4048</a:ObjectID>
+<a:CreationDate>1795715690</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715690</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,1</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o64"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o63"/>
+</c:Object2>
+</o:AssociationLink>
+<o:AssociationLink Id="o51">
+<a:ObjectID>2AF2F48D-70DE-4351-80C3-D3DFC0A31B4A</a:ObjectID>
+<a:CreationDate>1795715690</a:CreationDate>
+<a:Creator>ELMANE TECHNOLOGY</a:Creator>
+<a:ModificationDate>1795715690</a:ModificationDate>
+<a:Modifier>ELMANE TECHNOLOGY</a:Modifier>
+<a:Cardinality>0,n</a:Cardinality>
+<c:Object1>
+<o:Association Ref="o64"/>
+</c:Object1>
+<c:Object2>
+<o:Entity Ref="o65"/>
+</c:Object2>
+</o:AssociationLink>
+</c:AssociationsLinks>
+</o:Model>
+</c:Children>
+</o:RootObject>
+
+</Model>

@@ -1,0 +1,306 @@
+{
+ "lignes_brutes": 2099976,
+ "lignes_invalides": 0,
+ "lignes_avec_valeur_infinie_ou_manquante": 5,
+ "lignes_propres": 2099976,
+ "doublons_retires": 0,
+ "variables_flux": [
+  "protocole",
+  "duree_us",
+  "paquets_aller",
+  "paquets_retour",
+  "octets_aller",
+  "octets_retour",
+  "fwd_packet_length_max",
+  "fwd_packet_length_min",
+  "fwd_packet_length_mean",
+  "fwd_packet_length_std",
+  "bwd_packet_length_max",
+  "bwd_packet_length_min",
+  "bwd_packet_length_mean",
+  "bwd_packet_length_std",
+  "flow_bytes_s",
+  "flow_packets_s",
+  "flow_iat_mean",
+  "flow_iat_std",
+  "flow_iat_max",
+  "flow_iat_min",
+  "fwd_iat_total",
+  "fwd_iat_mean",
+  "fwd_iat_std",
+  "fwd_iat_max",
+  "fwd_iat_min",
+  "bwd_iat_total",
+  "bwd_iat_mean",
+  "bwd_iat_std",
+  "bwd_iat_max",
+  "bwd_iat_min",
+  "fwd_psh_flags",
+  "bwd_psh_flags",
+  "fwd_urg_flags",
+  "bwd_urg_flags",
+  "fwd_header_length",
+  "bwd_header_length",
+  "fwd_packets_s",
+  "bwd_packets_s",
+  "packet_length_min",
+  "packet_length_max",
+  "packet_length_mean",
+  "packet_length_std",
+  "packet_length_variance",
+  "fin_flag_count",
+  "syn_flag_count",
+  "rst_flag_count",
+  "psh_flag_count",
+  "ack_flag_count",
+  "urg_flag_count",
+  "cwr_flag_count",
+  "ece_flag_count",
+  "down_up_ratio",
+  "average_packet_size",
+  "fwd_segment_size_avg",
+  "bwd_segment_size_avg",
+  "fwd_bytes_bulk_avg",
+  "fwd_packet_bulk_avg",
+  "fwd_bulk_rate_avg",
+  "bwd_bytes_bulk_avg",
+  "bwd_packet_bulk_avg",
+  "bwd_bulk_rate_avg",
+  "subflow_fwd_packets",
+  "subflow_fwd_bytes",
+  "subflow_bwd_packets",
+  "subflow_bwd_bytes",
+  "fwd_init_win_bytes",
+  "bwd_init_win_bytes",
+  "fwd_act_data_pkts",
+  "fwd_seg_size_min",
+  "active_mean",
+  "active_std",
+  "active_max",
+  "active_min",
+  "idle_mean",
+  "idle_std",
+  "idle_max",
+  "idle_min"
+ ],
+ "par_jour_et_etiquette": [
+  {
+   "jour": "2017-07-03",
+   "etiquette": "BENIGN",
+   "famille": "NORMAL",
+   "tentative": false,
+   "count": 371624
+  },
+  {
+   "jour": "2017-07-04",
+   "etiquette": "BENIGN",
+   "famille": "NORMAL",
+   "tentative": false,
+   "count": 315106
+  },
+  {
+   "jour": "2017-07-04",
+   "etiquette": "FTP-Patator",
+   "famille": "FORCE_BRUTE",
+   "tentative": false,
+   "count": 3972
+  },
+  {
+   "jour": "2017-07-04",
+   "etiquette": "FTP-Patator - Attempted",
+   "famille": "FORCE_BRUTE",
+   "tentative": true,
+   "count": 12
+  },
+  {
+   "jour": "2017-07-04",
+   "etiquette": "SSH-Patator",
+   "famille": "FORCE_BRUTE",
+   "tentative": false,
+   "count": 2961
+  },
+  {
+   "jour": "2017-07-04",
+   "etiquette": "SSH-Patator - Attempted",
+   "famille": "FORCE_BRUTE",
+   "tentative": true,
+   "count": 27
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "BENIGN",
+   "famille": "NORMAL",
+   "tentative": false,
+   "count": 319120
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "DoS GoldenEye",
+   "famille": "DOS",
+   "tentative": false,
+   "count": 7567
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "DoS GoldenEye - Attempted",
+   "famille": "DOS",
+   "tentative": true,
+   "count": 80
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "DoS Hulk",
+   "famille": "DOS",
+   "tentative": false,
+   "count": 158468
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "DoS Hulk - Attempted",
+   "famille": "DOS",
+   "tentative": true,
+   "count": 581
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "DoS Slowhttptest",
+   "famille": "DOS",
+   "tentative": false,
+   "count": 1740
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "DoS Slowhttptest - Attempted",
+   "famille": "DOS",
+   "tentative": true,
+   "count": 3368
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "DoS Slowloris",
+   "famille": "DOS",
+   "tentative": false,
+   "count": 3859
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "DoS Slowloris - Attempted",
+   "famille": "DOS",
+   "tentative": true,
+   "count": 1847
+  },
+  {
+   "jour": "2017-07-05",
+   "etiquette": "Heartbleed",
+   "famille": "EXPLOIT",
+   "tentative": false,
+   "count": 11
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "BENIGN",
+   "famille": "NORMAL",
+   "tentative": false,
+   "count": 288172
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "Infiltration",
+   "famille": "INFILTRATION",
+   "tentative": false,
+   "count": 36
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "Infiltration - Attempted",
+   "famille": "INFILTRATION",
+   "tentative": true,
+   "count": 45
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "Infiltration - Portscan",
+   "famille": "SCAN_INTERNE",
+   "tentative": false,
+   "count": 71767
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "Web Attack - Brute Force",
+   "famille": "EXPLOIT",
+   "tentative": false,
+   "count": 73
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "Web Attack - Brute Force - Attempted",
+   "famille": "EXPLOIT",
+   "tentative": true,
+   "count": 1292
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "Web Attack - SQL Injection",
+   "famille": "EXPLOIT",
+   "tentative": false,
+   "count": 13
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "Web Attack - SQL Injection - Attempted",
+   "famille": "EXPLOIT",
+   "tentative": true,
+   "count": 5
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "Web Attack - XSS",
+   "famille": "EXPLOIT",
+   "tentative": false,
+   "count": 18
+  },
+  {
+   "jour": "2017-07-06",
+   "etiquette": "Web Attack - XSS - Attempted",
+   "famille": "EXPLOIT",
+   "tentative": true,
+   "count": 655
+  },
+  {
+   "jour": "2017-07-07",
+   "etiquette": "BENIGN",
+   "famille": "NORMAL",
+   "tentative": false,
+   "count": 288544
+  },
+  {
+   "jour": "2017-07-07",
+   "etiquette": "Botnet",
+   "famille": "BOTNET",
+   "tentative": false,
+   "count": 736
+  },
+  {
+   "jour": "2017-07-07",
+   "etiquette": "Botnet - Attempted",
+   "famille": "BOTNET",
+   "tentative": true,
+   "count": 4067
+  },
+  {
+   "jour": "2017-07-07",
+   "etiquette": "DDoS",
+   "famille": "DDOS",
+   "tentative": false,
+   "count": 95144
+  },
+  {
+   "jour": "2017-07-07",
+   "etiquette": "Portscan",
+   "famille": "SCAN",
+   "tentative": false,
+   "count": 159066
+  }
+ ],
+ "duree_s": 386.1
+}

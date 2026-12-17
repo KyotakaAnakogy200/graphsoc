@@ -1,0 +1,92 @@
+$ mongosh graphsoc --eval "db.alertes.aggregate(...)"
+[
+  {
+    _id: 'SCAN_INTERNE',
+    alertes: 645,
+    flux: 512691,
+    gravite_max: 4
+  },
+  {
+    _id: 'FORCE_BRUTE',
+    alertes: 52,
+    flux: 98,
+    gravite_max: 4
+  },
+  {
+    _id: 'SCAN',
+    alertes: 25,
+    flux: 71856,
+    gravite_max: 3
+  },
+  {
+    _id: 'DOS',
+    alertes: 25,
+    flux: 1831,
+    gravite_max: 4
+  },
+  {
+    _id: 'INFILTRATION',
+    alertes: 21,
+    flux: 35,
+    gravite_max: 4
+  },
+  {
+    _id: 'DDOS',
+    alertes: 16,
+    flux: 154454,
+    gravite_max: 4
+  },
+  {
+    _id: 'EXPLOIT',
+    alertes: 5,
+    flux: 7,
+    gravite_max: 4
+  },
+  {
+    _id: 'BOTNET',
+    alertes: 2,
+    flux: 8,
+    gravite_max: 4
+  },
+  {
+    _id: 'LISTE_NOIRE',
+    alertes: 1,
+    flux: 50,
+    gravite_max: 3
+  }
+]
+{
+  couches: [
+    'modele',
+    'regle'
+  ],
+  dst_ip: '192.168.10.51',
+  explication: [
+    {
+      variable: 'g_deg_sortant_dst',
+      valeur: 18,
+      poids: 8.6084
+    },
+    {
+      variable: 'g_pagerank_dst',
+      valeur: 0.9723364114761353,
+      poids: 0.3774
+    },
+    {
+      variable: 't_echecs_src',
+      valeur: 1,
+      poids: 0.3198
+    }
+  ],
+  gravite: 4,
+  latence_ms: 1470.7,
+  libelle: 'Découverte interne',
+  nb_flux: 955,
+  src_ip: '172.16.0.1',
+  technique: {
+    id: 'T1046',
+    nom: 'Network Service Discovery',
+    tactique: 'Discovery'
+  },
+  bloc: 0
+}

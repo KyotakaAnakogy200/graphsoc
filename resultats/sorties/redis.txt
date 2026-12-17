@@ -1,0 +1,18 @@
+$ redis-cli SCARD liste_noire / ZREVRANGE top:sources / LRANGE alertes:recentes
+5507
+192.168.10.50
+145
+192.168.10.8
+122
+192.168.10.12
+71
+192.168.10.16
+68
+192.168.10.17
+65
+{"id": "2003446d0221ca84", "src": "192.168.10.14", "dst": "192.168.10.50", "famille": "SCAN_INTERNE", "ts": "2017-07-07T19:02:25.045093+00:00", "score": 0.016}
+{"id": "bccb3d527d7ff757", "src": "192.168.10.8", "dst": "192.168.10.50", "famille": "SCAN_INTERNE", "ts": "2017-07-07T19:02:09.541301+00:00", "score": 0.008}
+confiance
+75
+source
+blocklist_de_ssh

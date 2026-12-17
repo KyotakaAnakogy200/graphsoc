@@ -1,0 +1,9 @@
+.env
+donnees/
+infra/app/jars/
+__pycache__/
+.pytest_cache/
+~$*
+infra/hdfs/*.tar.gz*
+_gabarit/
+*.pyc

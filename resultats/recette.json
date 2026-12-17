@@ -1,0 +1,23 @@
+{
+ "T08": {
+  "ip": "23.111.11.111",
+  "flux_rejoues": 50,
+  "alertes_cti": 1,
+  "flux_alertes": 50,
+  "ok": true
+ },
+ "T09": {
+  "detecte": [
+   "bloc 0 : alerte modifiee"
+  ],
+  "ok": true
+ },
+ "ENF03_ms": {
+  "p50": 0.25498299964965554,
+  "p95": 0.38975099960225634
+ },
+ "T07": {
+  "chemins": 20,
+  "ok": true
+ }
+}

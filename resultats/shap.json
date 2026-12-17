@@ -1,0 +1,110 @@
+{
+ "BOTNET": {
+  "bwd_init_win_bytes": 4.075255050130215,
+  "duree_us": 2.3693894548736965,
+  "bwd_packet_length_max": 2.1836049054556663,
+  "bwd_iat_min": 1.1593366773714837,
+  "octets_retour": 1.081852785977724,
+  "bwd_iat_std": 1.0443289390833859,
+  "bwd_packet_length_std": 0.6739951091262538,
+  "fwd_packet_length_std": 0.4890946650117466,
+  "t_delai_src": 0.4255433952561,
+  "packet_length_mean": 0.42443975523371913
+ },
+ "DDOS": {
+  "t_echecs_src": 6.061850567554688,
+  "octets_aller": 2.6534434282821593,
+  "bwd_packet_length_max": 0.8380671132964994,
+  "fwd_packet_length_mean": 0.394782550602456,
+  "t_delai_src": 0.3232290940400702,
+  "t_flux_dst": 0.16131914945463682,
+  "g_interm_dst": 0.04404200507241748,
+  "active_min": 0.01921948521246766,
+  "subflow_fwd_bytes": 0.005297027608575925,
+  "duree_us": 0.0048213827732766215
+ },
+ "DOS": {
+  "bwd_init_win_bytes": 6.538593166570806,
+  "fwd_packet_length_std": 1.1088152835933858,
+  "g_deg_services_src": 0.49456930449283487,
+  "fwd_packet_length_max": 0.39467314907391465,
+  "t_flux_paire": 0.36811697502889074,
+  "bwd_packet_length_std": 0.1866245050062705,
+  "g_pagerank_src": 0.17625928858381484,
+  "g_deg_sortant_src": 0.055383019626285265,
+  "bwd_iat_std": 0.0332923379287312,
+  "active_std": 0.030320516879154883
+ },
+ "EXPLOIT": {
+  "bwd_psh_flags": 8.526426837791954,
+  "g_deg_sortant_src": 5.077589652307264,
+  "fwd_packet_length_std": 1.8824938478215263,
+  "fwd_psh_flags": 1.3690323468907373,
+  "g_deg_services_src": 0.6713500607089511,
+  "t_flux_src": 0.5957720339859485,
+  "bwd_iat_min": 0.2920022278388525,
+  "fwd_header_length": 0.240732195951576,
+  "t_echecs_src": 0.2146346570495774,
+  "octets_aller": 0.18764954957283264
+ },
+ "FORCE_BRUTE": {
+  "down_up_ratio": 7.333063366684649,
+  "g_deg_services_src": 2.3853804007569184,
+  "psh_flag_count": 1.2372530162587576,
+  "bwd_psh_flags": 0.8367112297303809,
+  "g_deg_sortant_src": 0.6393361301418448,
+  "t_echecs_src": 0.313833819999247,
+  "paquets_aller": 0.0891760471148255,
+  "fwd_psh_flags": 0.06682592650331091,
+  "bwd_packet_length_max": 0.031200489460099325,
+  "packet_length_max": 0.009627317546198036
+ },
+ "INFILTRATION": {
+  "fwd_bytes_bulk_avg": 1.648867960519805,
+  "g_deg_entrant_dst": 1.3291312145305474,
+  "active_mean": 1.15485109513704,
+  "down_up_ratio": 1.0962638214976894,
+  "t_flux_dst": 0.8605355944160714,
+  "fwd_packet_length_mean": 0.3965270290906767,
+  "bwd_iat_std": 0.38301051914688167,
+  "subflow_bwd_bytes": 0.32494597897660044,
+  "active_min": 0.2899005099078549,
+  "active_max": 0.20884100406643114
+ },
+ "NORMAL": {
+  "g_deg_sortant_dst": 3.1446697274438504,
+  "t_flux_src": 2.0303463388393275,
+  "packet_length_min": 0.7711825661888986,
+  "syn_flag_count": 0.6518262840573882,
+  "t_flux_paire": 0.41767010136298427,
+  "fwd_packet_length_min": 0.3887856185037354,
+  "bwd_packet_length_min": 0.3422511138681375,
+  "g_deg_sortant_src": 0.19831544176105922,
+  "fwd_init_win_bytes": 0.1866706862820406,
+  "subflow_bwd_bytes": 0.15604876023109143
+ },
+ "SCAN": {
+  "t_octets_src": 5.924717568744942,
+  "g_services_paire": 1.0529023120276997,
+  "t_echecs_src": 0.9459726842009449,
+  "g_deg_entrant_dst": 0.22161270255831886,
+  "g_interm_dst": 0.10573382731577201,
+  "t_flux_src": 0.0709797476814552,
+  "g_taille_communaute_src": 0.06159329709044056,
+  "g_pagerank_src": 0.023289649401395492,
+  "t_flux_paire": 0.012936840248000616,
+  "g_pagerank_dst": 0.007801106799587143
+ },
+ "SCAN_INTERNE": {
+  "g_deg_services_src": 7.968002289040332,
+  "g_deg_sortant_dst": 2.389129347609871,
+  "g_services_paire": 0.35619840994491114,
+  "g_deg_entrant_dst": 0.28210014254151977,
+  "g_pagerank_dst": 0.15455607997238568,
+  "g_meme_communaute": 0.1293877879200016,
+  "duree_us": 0.07151840652812225,
+  "flow_iat_mean": 0.0528239447335528,
+  "flow_bytes_s": 0.044644913426840266,
+  "t_echecs_src": 0.0381842285714046
+ }
+}

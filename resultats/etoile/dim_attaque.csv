@@ -1,0 +1,10 @@
+﻿id_attaque;famille;libelle;technique;nom_technique;tactique
+0;DOS;Déni de service;T1499;Endpoint Denial of Service;Impact
+1;DDOS;Déni de service distribué;T1498;Network Denial of Service;Impact
+2;SCAN;Balayage de ports externe;T1046;Network Service Discovery;Discovery
+3;SCAN_INTERNE;Découverte interne;T1046;Network Service Discovery;Discovery
+4;FORCE_BRUTE;Force brute FTP / SSH;T1110;Brute Force;Credential Access
+5;EXPLOIT;Exploitation (web, Heartbleed);T1190;Exploit Public-Facing Application;Initial Access
+6;BOTNET;Commande et contrôle (botnet);T1071;Application Layer Protocol;Command and Control
+7;INFILTRATION;Infiltration par fichier piégé;T1204;User Execution;Execution
+8;LISTE_NOIRE;Contact avec une IP malveillante connue;T1071;Application Layer Protocol;Command and Control
