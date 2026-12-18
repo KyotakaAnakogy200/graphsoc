@@ -1,9 +1,8 @@
-"""Rapport de realisation GraphSOC : python scripts/build_rapport.py (chiffres lus dans resultats/)."""
+"""Donnees communes des rapports : resultats lus dans resultats/ et fonctions de mise en forme des nombres."""
 import json
 import pathlib
 
 import numpy as np
-from gabarit import code, figure, para, produire, puces, saut_page, tableau, titre1, titre2
 
 R = pathlib.Path(__file__).resolve().parent.parent
 RES, FIG, CAP = R / "resultats", R / "resultats/figures/fr", R / "resultats/captures"
@@ -53,7 +52,3 @@ def sortie(nom, maxi=14):
 
 def gA(m, s):
     return A["modeles"][f"{m}|{s}"]
-
-
-exec(compile((pathlib.Path(__file__).parent / "rapport_contenu.py").read_text(encoding="utf-8"), "rapport_contenu.py", "exec"))
-produire("Rapport de réalisation GraphSOC LOUA Pépé Marcel", "Rapport de réalisation")

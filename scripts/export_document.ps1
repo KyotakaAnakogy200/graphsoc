@@ -9,6 +9,7 @@ try {
     $d = $w.Documents.Open($docx)
     [void]$d.Fields.Update()
     foreach ($t in $d.TablesOfContents) { $t.Update() }
+    foreach ($t in $d.TablesOfFigures) { $t.Update() }
     $d.Repaginate()
     foreach ($t in $d.TablesOfContents) { $t.UpdatePageNumbers() }
     $d.Save()
