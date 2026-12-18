@@ -1,0 +1,136 @@
+1
+00:00:00,500 --> 00:00:05,800
+GraphSOC : détecter les intrusions grâce au graphe des communications
+
+2
+00:00:06,300 --> 00:00:11,000
+Un IDS classique analyse chaque connexion séparément.
+
+3
+00:00:11,000 --> 00:00:15,800
+Or un attaquant qui se déplace de machine en machine change la structure du réseau.
+
+4
+00:00:16,300 --> 00:00:22,500
+Architecture : Kafka, HDFS et Spark, puis quatre bases NoSQL, chacune pour un besoin.
+
+5
+00:00:22,500 --> 00:00:28,800
+Tout démarre avec une seule commande : docker compose up.
+
+6
+00:00:29,300 --> 00:00:34,000
+Données réelles : 2,1 millions de flux de CIC-IDS2017, version corrigée.
+
+7
+00:00:34,000 --> 00:00:38,800
+Démarche ELT : les données brutes restent intactes dans HDFS, Spark les nettoie et les enrichit.
+
+8
+00:00:39,300 --> 00:00:46,800
+Démonstration : on rejoue l'infiltration du 6 juillet 2017.
+
+9
+00:00:47,300 --> 00:00:53,000
+Le tableau de bord est vide : le rejoueur va envoyer le trafic dans Kafka.
+
+10
+00:00:53,000 --> 00:01:03,000
+Spark Structured Streaming analyse chaque micro-lot : liste noire Redis, règles, modèle.
+
+11
+00:01:03,000 --> 00:01:14,000
+Les flux apparaissent minute par minute ; en orange, le trafic jugé suspect.
+
+12
+00:01:14,000 --> 00:01:25,000
+Chaque alerte est rattachée à une technique MITRE ATT&CK et à une gravité.
+
+13
+00:01:37,929 --> 00:01:49,929
+La machine 192.168.10.8 balaie le réseau : les alertes « découverte interne » s'accumulent.
+
+14
+00:01:49,929 --> 00:02:01,629
+Le délai entre un flux et son alerte reste de l'ordre de quelques secondes.
+
+15
+00:02:02,429 --> 00:02:09,929
+Investigation : le graphe Neo4j montre les machines touchées par la source.
+
+16
+00:02:09,929 --> 00:02:17,878
+À droite, les variables qui ont le plus pesé dans la décision (valeurs SHAP).
+
+17
+00:02:18,278 --> 00:02:25,978
+Le journal Cassandra donne tous les flux de cette machine sur la période choisie.
+
+18
+00:02:26,407 --> 00:02:34,097
+Pilotage RSSI : taux de fausses alertes et fiabilité de chaque couche de détection.
+
+19
+00:02:34,497 --> 00:02:41,117
+Couverture MITRE ATT&CK : quelles techniques sont observées, et à quelle heure.
+
+20
+00:02:41,517 --> 00:02:50,217
+Performances : délai et vitesse de traitement de chaque micro-lot, en direct.
+
+21
+00:02:50,712 --> 00:02:56,412
+La suite du rejeu, accélérée 8 fois.
+
+22
+00:02:56,412 --> 00:03:03,412
+La machine 192.168.10.8 balaie tout le réseau interne : alertes de découverte interne.
+
+23
+00:03:03,412 --> 00:03:10,254
+Aucun flux n'est perdu : chaque flux émis est enregistré dans Cassandra.
+
+24
+00:03:10,654 --> 00:03:19,354
+Audit : les alertes sont scellées dans un registre chaîné (SHA-256, arbre de Merkle).
+
+25
+00:03:19,354 --> 00:03:29,354
+La vérification confirme qu'aucune alerte n'a été modifiée après coup.
+
+26
+00:03:30,115 --> 00:03:39,615
+Sur les attaques connues, le graphe améliore nettement la forêt aléatoire.
+
+27
+00:03:40,115 --> 00:03:44,815
+Sur les attaques jamais vues, le résultat est contrasté :
+
+28
+00:03:44,815 --> 00:03:49,615
+énorme gain sur la force brute, perte sur la découverte interne.
+
+29
+00:03:50,115 --> 00:03:55,815
+Explication : une seule adresse lance presque toutes les attaques du jeu de données.
+
+30
+00:03:55,815 --> 00:04:01,615
+Le graphe apprend alors la place de l'attaquant, pas son comportement.
+
+31
+00:04:02,115 --> 00:04:10,615
+Sans étiquette, en revanche, le graphe est le meilleur signal d'anomalie.
+
+32
+00:04:11,115 --> 00:04:20,615
+Sur un ordinateur portable : alerte en moins d'une seconde à 1 000 flux/s, 2 250 flux/s au maximum.
+
+33
+00:04:21,115 --> 00:04:30,615
+Neo4j trouve un chemin d'attaque 400 fois plus vite que MongoDB ; Redis est 3 fois plus rapide.
+
+34
+00:04:31,115 --> 00:04:41,615
+Une plateforme complète, et un résultat scientifique honnête sur l'apport du graphe.
+

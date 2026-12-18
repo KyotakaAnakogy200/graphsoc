@@ -7,3 +7,5 @@ __pycache__/
 infra/hdfs/*.tar.gz*
 _gabarit/
 *.pyc
+video/capture/
+video/travail/

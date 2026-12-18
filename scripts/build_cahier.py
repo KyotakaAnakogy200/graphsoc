@@ -4,7 +4,8 @@ from gabarit import code, figure, para, produire, puces, tableau, titre1, titre2
 titre1("I. Présentation générale")
 titre2("I.1 Contexte")
 para("Ce cahier des charges fait suite à la validation de la proposition **GraphSOC** par l'encadrant du module Big Data. Il fixe ce que la plateforme "
-     "doit faire, avec quelles données, quelle architecture et quels critères de réussite.")
+     "doit faire, avec quelles données, quelle architecture et quels critères de réussite. Il s'agit d'un **projet individuel**, "
+     "conduit de bout en bout par l'auteur.")
 para("Un centre de supervision de la sécurité (SOC) reçoit en continu les traces des communications du réseau. Les outils classiques jugent chaque "
      "connexion isolément et laissent passer l'attaquant qui progresse d'une machine à l'autre. GraphSOC analyse aussi la **structure** des "
      "communications : qui contacte qui, combien de services, depuis quand.")

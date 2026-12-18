@@ -21,6 +21,8 @@ titre1("I. Introduction")
 para("Le cahier des charges validé fixait trois questions de recherche : l'apport du graphe à la détection (QR1), la tenue en débit et en délai de la chaîne (QR2), et l'intérêt d'une base "
      "spécialisée par besoin face à MongoDB seul (QR3). Ce rapport décrit ce qui a été construit, comment le vérifier et ce que montrent les mesures. L'article scientifique, rédigé en anglais au format IEEE, "
      "en reprend les résultats sous une forme plus courte.")
+para("**Projet individuel.** Ce projet n'a pas été réalisé en équipe : LOUA Pépé Marcel en est l'unique auteur, "
+     "du choix du sujet jusqu'à la soutenance.")
 tableau("Livrables produits", [
     ["N°", "Livrable", "Emplacement"],
     ["L1", "Cahier des charges", "documents/Cahier des charges ….pdf"],
@@ -29,6 +31,7 @@ tableau("Livrables produits", [
     ["L4", "Tableau de bord", "tableau_de_bord/ (Streamlit) et resultats/etoile/ (Power BI)"],
     ["L5", "Article scientifique", "documents/Article IEEE ….docx, .pdf et article/graphsoc.tex"],
     ["L6", "Rapport et soutenance", "Ce document et la présentation"],
+    ["L7", "Vidéo de démonstration", "documents/Vidéo de démonstration ….mp4 (4 min 47, sous-titrée)"],
 ], [0.8, 3.6, 7])
 
 titre1("II. Environnement de réalisation")
@@ -184,6 +187,9 @@ figure(None, "Pilotage RSSI : fausses alertes, fiabilité des couches, couvertur
 figure(None, "Performances : délai et vitesse de chaque micro-lot", 15.5, png=CAP / "performances.png")
 para("L'onglet **Audit** scelle les alertes dans le registre chaîné et le vérifie. Pour le RSSI, `python3 -m graphsoc.etoile` exporte un modèle en étoile (une table de faits, quatre dimensions) ; "
      "le guide `tableau_de_bord/power_bi/LISEZMOI.md` décrit les relations et les mesures DAX à créer dans Power BI.")
+
+para("Une **vidéo de démonstration** sous-titrée (4 min 47) accompagne ce rapport. Elle montre la plateforme pendant le rejeu de l'infiltration : "
+     "supervision en direct, investigation de la machine 192.168.10.8, pilotage, performances et vérification du registre d'audit, puis les résultats des trois questions de recherche.")
 
 titre1("VIII. Performances (QR2 et QR3)")
 titre2("VIII.1 Débit et délai")

@@ -51,6 +51,8 @@ Toutes se lancent avec `docker compose run --rm outils …`
 | Registre d'audit | `python3 -m graphsoc.audit sceller`, puis `verifier` |
 | Tables pour Power BI | `python3 -m graphsoc.etoile` |
 | Figures | `python3 experiences/figures.py fr` ou `en` |
+| Vidéo : enregistrement | `python video/enregistrer.py` (sous Windows, plateforme démarrée) |
+| Vidéo : montage sous-titré | `python video/cartes.py`, puis `docker build -t graphsoc/video:1.0 video` et `docker run --rm -v "${PWD}:/projet" -w /projet graphsoc/video:1.0 python3 video/monter.py` |
 | Tests | `python3 -m pytest -q tests` |
 
 Avec 8 Go pour Docker, arrêter les bases pendant l'entraînement : `docker compose stop`.
@@ -64,7 +66,8 @@ Avec 8 Go pour Docker, arrêter les bases pendant l'entraînement : `docker comp
 | `infra/` | Images Docker, schémas des bases |
 | `tableau_de_bord/` | Application Streamlit, guide Power BI |
 | `resultats/` | Mesures (JSON), figures, modèle |
-| `documents/` | Cahier des charges, rapport, article, présentation |
+| `documents/` | Cahier des charges, rapport, article, présentation, vidéo sous-titrée |
+| `video/` | Enregistrement et montage de la vidéo |
 | `modeles/`, `scripts/` | Diagrammes PowerAMC et Visio, générateurs de documents |
 
 ## Sécurité

@@ -17,9 +17,9 @@ from graphsoc.referentiel import FAMILLES, GRAVITES  # noqa: E402
 BLEU, ORANGE, AQUA, GRIS, ENCRE, ENCRE2 = "#338ced", "#e76624", "#00a888", "#3a414b", "#efefef", "#9c9c9c"
 ETAT = {4: ("#eb6263", "⛔"), 3: ("#e76624", "▲"), 2: ("#d28e05", "●"), 1: ("#9c9c9c", "○")}
 st.set_page_config("GraphSOC", "🛡️", layout="wide")
-st.markdown("""<style>
+st.html("""<style>
 [data-testid=stMetric]{background:#191d23;border:1px solid #2a3038;border-radius:8px;padding:12px 16px}
-.block-container{padding-top:2.6rem} h1{font-size:1.6rem!important}</style>""", unsafe_allow_html=True)
+.block-container{padding-top:2.6rem} h1{font-size:1.6rem!important}</style>""")
 
 
 @st.cache_resource
@@ -60,11 +60,12 @@ def nb(x):
 # ------------------------------------------------------------------- filtres
 st.title("🛡️ GraphSOC")
 jours = sorted({d["_id"].split("|")[1] for d in db.incidents.find({}, {"_id": 1})}, reverse=True)
-f1, f2, f3, f4 = st.columns([2, 3, 2, 1.4], vertical_alignment="bottom")
+f1, f2, f3, f4, f5 = st.columns([2, 3, 2, 1.3, 1.1], vertical_alignment="bottom")
 jour = f1.selectbox("Jour de capture", jours or ["aucune donnée"])
 familles = f2.multiselect("Familles", list(FAMILLES), placeholder="Toutes", format_func=lambda k: FAMILLES[k][0])
 gmin = f3.select_slider("Gravité minimale", [1, 2, 3, 4], 1, format_func=GRAVITES.get)
 direct = f4.toggle("Temps réel", True)
+f5.button("↻ Actualiser", help="Recalcule tous les onglets", width="stretch")
 if not jours:
     st.info("Aucune alerte pour l'instant. Lancez le rejoueur : "
             "`docker compose run --rm outils python3 -m graphsoc.rejoueur --jour 2017-07-06 --debit 1000`")
@@ -76,6 +77,16 @@ if familles:
 ONGLETS = ["Supervision", "Investigation", "Pilotage RSSI", "Performances", "Audit"]
 voulu = st.query_params.get("onglet")          # lien direct : http://localhost:8501/?onglet=Audit
 o1, o2, o3, o4, o5 = st.tabs(ONGLETS, default=voulu if voulu in ONGLETS else None)
+
+
+@st.fragment(run_every=3 if direct and not jours else None)
+def guetter_premiere_alerte():
+    """Tant qu'aucune alerte n'existe, surveille MongoDB et recharge la page des la premiere."""
+    if not jours and db.incidents.estimated_document_count():
+        st.rerun(scope="app")
+
+
+guetter_premiere_alerte()
 
 
 # --------------------------------------------------------------- supervision
@@ -124,12 +135,13 @@ with o1:
 
 # ------------------------------------------------------------- investigation
 with o2:
-    inc = list(db.incidents.find({"_id": {"$regex": f"\\|{jour}$"}}).sort([("gravite", -1), ("nb_flux", -1)]).limit(50))
+    inc = list(db.incidents.find({"_id": {"$regex": f"\\|{jour}$"}}).sort([("nb_flux", -1), ("gravite", -1)]).limit(50))
     if inc:
         def libelle(i):
             return f"{ETAT[i['gravite']][1]} {i['src_ip']} · {len(i['tactiques'])} tactique(s) · {len(i['cibles'])} cible(s)"
         ch, act = st.columns([3, 2], vertical_alignment="bottom")
-        i = ch.selectbox("Incident (regroupé par machine source)", inc, format_func=libelle)
+        i = ch.selectbox("Incident (regroupé par machine source)", inc, format_func=libelle,
+                         key=f"incident_{inc[0]['_id']}")    # suit l'incident le plus important
         ip = i["src_ip"]
         with act.popover("Actions de l'analyste"):
             statut = st.radio("Qualifier les alertes de cette source", ["en_cours", "confirmee", "faux_positif"], horizontal=True)
@@ -268,5 +280,8 @@ with o5:
         st.success(f"{audit.sceller(db)} bloc(s) créé(s)")
     if b.button("Vérifier le registre"):
         err = audit.verifier(db)
-        st.error("\n\n".join(err)) if err else st.success(f"Registre intègre : {db.registre.count_documents({})} bloc(s)")
+        if err:
+            st.error("\n\n".join(err))
+        else:
+            st.success(f"Registre intègre : {db.registre.count_documents({})} bloc(s)")
     st.dataframe(pd.DataFrame(list(db.registre.find({}, {"alertes": 0}).sort("_id", -1).limit(50))), hide_index=True, width="stretch")
