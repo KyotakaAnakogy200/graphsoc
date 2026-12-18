@@ -48,5 +48,6 @@ d = R / "documents" / "article"
 for f in FIG.glob("*.png"):
     shutil.copy(f, d / "figures" / f.name)
 shutil.copy(R / "modeles/GraphSOC_Architecture_en.png", d / "figures")
+shutil.copy(R / "resultats/captures/investigation.png", d / "figures")
 a.enregistrer(R / "documents/Article IEEE GraphSOC LOUA Pépé Marcel.docx", d / "graphsoc.tex")
 print("article ecrit :", a.nf, "figures,", a.nt, "tableaux")

@@ -106,19 +106,19 @@ The main model is histogram gradient boosting; random forest and logistic regres
 \subsection{RQ1: known attacks}
 
 \begin{table}[!t]
-\caption{Protocol A: macro F1 and false positive rate}
+\caption{Protocol A: macro F1 and FPR (GB: gradient boosting, RF: random forest, LR: logistic regression)}
 \centering
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 \textbf{Model} & \textbf{F} & \textbf{F+T} & \textbf{F+G} & \textbf{F+T+G} \\
 \midrule
-Gradient boosting, F1 & 0.890 $\pm$ 0.010 & 0.875 $\pm$ 0.004 & 0.884 $\pm$ 0.007 & 0.882 $\pm$ 0.003 \\
-Gradient boosting, FPR (\%) & 0.29 & 0.81 & 1.03 & 1.00 \\
-Random forest, F1 & 0.932 $\pm$ 0.002 & 0.944 $\pm$ 0.011 & 0.961 $\pm$ 0.010 & 0.951 $\pm$ 0.002 \\
-Random forest, FPR (\%) & 0.40 & 0.81 & 0.28 & 0.56 \\
-Logistic regression, F1 & 0.750 & 0.776 & 0.796 & 0.778 \\
-Logistic regression, FPR (\%) & 0.97 & 1.13 & 0.50 & 0.66 \\
+GB, F1 & 0.890 $\pm$ 0.010 & 0.875 $\pm$ 0.004 & 0.884 $\pm$ 0.007 & 0.882 $\pm$ 0.003 \\
+GB, FPR (\%) & 0.29 & 0.81 & 1.03 & 1.00 \\
+RF, F1 & 0.932 $\pm$ 0.002 & 0.944 $\pm$ 0.011 & 0.961 $\pm$ 0.010 & 0.951 $\pm$ 0.002 \\
+RF, FPR (\%) & 0.40 & 0.81 & 0.28 & 0.56 \\
+LR, F1 & 0.750 & 0.776 & 0.796 & 0.778 \\
+LR, FPR (\%) & 0.97 & 1.13 & 0.50 & 0.66 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -143,17 +143,17 @@ Where do the extra false positives come from? For the deployed gradient boosting
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Held-out day, family} & \textbf{F} & \textbf{F+T} & \textbf{F+G} & \textbf{F+T+G} \\
+\textbf{Held-out day, family (n)} & \textbf{F} & \textbf{F+T} & \textbf{F+G} & \textbf{F+T+G} \\
 \midrule
-Tue, brute force (n=6,933) & 0.12 & 0.00 & 1.00 & 1.00 \\
-Wed, DoS (n=171,634) & 0.99 & 1.00 & 1.00 & 1.00 \\
-Wed, exploitation (n=11) & 1.00 & 1.00 & 1.00 & 1.00 \\
-Thu, exploitation (n=104) & 0.11 & 0.97 & 1.00 & 1.00 \\
-Thu, infiltration (n=36) & 0.73 & 0.30 & 0.35 & 0.35 \\
-Thu, internal discovery (n=71,767) & 0.56 & 0.99 & 0.26 & 0.08 \\
-Fri, botnet (n=736) & 0.21 & 0.01 & 0.06 & 0.06 \\
-Fri, DDoS (n=95,144) & 1.00 & 1.00 & 1.00 & 1.00 \\
-Fri, external scan (n=159,066) & 1.00 & 1.00 & 1.00 & 1.00 \\
+Tue, brute force (6,933) & 0.12 & 0.00 & 1.00 & 1.00 \\
+Wed, DoS (171,634) & 0.99 & 1.00 & 1.00 & 1.00 \\
+Wed, exploitation (11) & 1.00 & 1.00 & 1.00 & 1.00 \\
+Thu, exploitation (104) & 0.11 & 0.97 & 1.00 & 1.00 \\
+Thu, infiltration (36) & 0.73 & 0.30 & 0.35 & 0.35 \\
+Thu, internal discovery (71,767) & 0.56 & 0.99 & 0.26 & 0.08 \\
+Fri, botnet (736) & 0.21 & 0.01 & 0.06 & 0.06 \\
+Fri, DDoS (95,144) & 1.00 & 1.00 & 1.00 & 1.00 \\
+Fri, external scan (159,066) & 1.00 & 1.00 & 1.00 & 1.00 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -243,6 +243,12 @@ The 3-second target holds at the 95th percentile up to 1,000 flows/s, and the me
 A complete replay of Thursday afternoon (16:30--18:50, 174,773 flows at 1,200 flows/s) stored exactly the same number of flows in Cassandra, with no loss or duplicate, and a median delay of 1.14 s. Neo4j returned attack paths in 29 ms, and the audit chain detected a deliberately modified alert. The reconstructed path 172.16.0.1 $\rightarrow$ 192.168.10.51 $\rightarrow$ 192.168.10.8 shows a limit: the middle hop is built from flows that the model flagged during the scan, and the dataset documents no attack from 192.168.10.51; the path must be read as a lead for the analyst, not a proof.
 
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/investigation.png}
+\caption{Investigation view of the dashboard during the Thursday replay: hosts reached by the compromised workstation (Neo4j), SHAP explanation of the alert, and reconstructed attack paths.}
+\end{figure}
+
 \subsection{RQ3: polyglot persistence}
 
 \begin{table}[!t]
@@ -285,7 +291,7 @@ The graph store is the clear winner: a shortest path query takes 3.6 ms in Neo4j
 GraphSOC shows that a complete SOC pipeline, from ingestion to explained and auditable alerts, can run on one laptop with open-source components. Each store earns its place except, at this scale, Cassandra. On the main research question, the answer is nuanced: graph features improve a random forest on known attacks, and they are the best signal for unsupervised anomaly detection, but their spectacular supervised gain on unseen attacks is explained by the attacker's fixed position in the dataset. Future work will test graph features on datasets with several attacking hosts and on real enterprise traffic, compare them with graph neural networks, and deploy the pipeline on a cluster.
 
 
-The code, configuration and results are available with the project deliverables.
+\textbf{Availability.} The code, the Docker configuration, the raw results and a subtitled demonstration video (4 min 47) are provided with the project deliverables; every number in this paper is read from the result files by the script that generates it.
 
 
 \begin{thebibliography}{99}

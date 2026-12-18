@@ -84,10 +84,10 @@ a.p("The main model is histogram gradient boosting; random forest and logistic r
 a.sec("Experimental Results")
 a.sub("RQ1: known attacks")
 lg = [["Model", "F", "F+T", "F+G", "F+T+G"]]
-for nom, m in (("Gradient boosting", HGB), ("Random forest", RF), ("Logistic regression", LR)):
+for nom, m in (("GB", HGB), ("RF", RF), ("LR", LR)):
     lg.append([nom + ", F1"] + [ms(gA(m, s)["f1_macro"]) for s in ("F", "F+T", "F+G", "F+T+G")])
     lg.append([nom + ", FPR (%)"] + [f"{100 * gA(m, s)['fpr'][0]:.2f}" for s in ("F", "F+T", "F+G", "F+T+G")])
-a.tableau("Protocol A: macro F1 and false positive rate", lg, [3.4, 2, 2, 2, 2])
+a.tableau("Protocol A: macro F1 and FPR (GB: gradient boosting, RF: random forest, LR: logistic regression)", lg, [2.2, 2, 2, 2, 2])
 a.p(f"Graph features help the random forest: macro F1 rises from {gA(RF,'F')['f1_macro'][0]:.3f} to {gA(RF,'F+G')['f1_macro'][0]:.3f} and the FPR falls from "
     f"{100*gA(RF,'F')['fpr'][0]:.2f}% to {100*gA(RF,'F+G')['fpr'][0]:.2f}% (block bootstrap 95% CI of the F1 gain: [{bRF['ic95'][0]:+.3f}, {bRF['ic95'][1]:+.3f}]). "
     f"The gain concentrates on the rare classes: infiltration F1 goes from {gA(RF,'F')['f1_classe']['INFILTRATION'][0]:.2f} to {gA(RF,'F+G')['f1_classe']['INFILTRATION'][0]:.2f} and internal discovery from "
@@ -99,14 +99,14 @@ a.p(f"Where do the extra false positives come from? For the deployed gradient bo
     f"Context features flag the host rather than the flow. Excluding those hosts, the FPR is {100*ERR['fpr_hors_machines_en_attaque']:.2f}%. For an analyst this is closer to a correct host-level alert than to a false alarm, but it must be reported.")
 
 a.sub("RQ1: unseen attacks")
-lb = [["Held-out day, family", "F", "F+T", "F+G", "F+T+G"]]
+lb = [["Held-out day, family (n)", "F", "F+T", "F+G", "F+T+G"]]
 JN = {MAR: "Tue", MER: "Wed", JEU: "Thu", VEN: "Fri"}
 NOMS = {"FORCE_BRUTE": "brute force", "DOS": "DoS", "EXPLOIT": "exploitation", "INFILTRATION": "infiltration", "SCAN_INTERNE": "internal discovery",
         "BOTNET": "botnet", "DDOS": "DDoS", "SCAN": "external scan"}
 for j in (MAR, MER, JEU, VEN):
     for f in B[j]["F"][0]["par_famille"]:
-        lb.append([f"{JN[j]}, {NOMS[f]} (n={B[j]['F'][0]['par_famille'][f]['n']:,})"] + [f"{moy(B[j][s], 'par_famille', f, 'rappel')[0]:.2f}" for s in ("F", "F+T", "F+G", "F+T+G")])
-a.tableau("Protocol B: recall at 1% FPR on a held-out day (mean of 3 seeds)", lb, [3.6, 1.7, 1.7, 1.7, 1.7])
+        lb.append([f"{JN[j]}, {NOMS[f]} ({B[j]['F'][0]['par_famille'][f]['n']:,})"] + [f"{moy(B[j][s], 'par_famille', f, 'rappel')[0]:.2f}" for s in ("F", "F+T", "F+G", "F+T+G")])
+a.tableau("Protocol B: recall at 1% FPR on a held-out day (mean of 3 seeds)", lb, [4.4, 1.5, 1.5, 1.5, 1.5])
 a.p(f"Table II shows a contrasted picture. On Tuesday, flow features miss the unseen brute-force attacks ({rap(B,MAR,'F','FORCE_BRUTE')}), while any graph set finds all of them. "
     f"On Thursday the opposite occurs: graph features lower the recall of internal discovery to {rap(B,JEU,'F+G','SCAN_INTERNE')}, while temporal counters alone reach {rap(B,JEU,'F+T','SCAN_INTERNE')}. "
     f"The botnet traffic of Friday, short and low-rate, is missed by every feature set.")
@@ -152,6 +152,8 @@ a.p(f"A complete replay of Thursday afternoon (16:30–18:50, {DEMO['lots']['flu
     f"Neo4j returned attack paths in {DEMO['chemins_ms_mediane']:.0f} ms, and the audit chain detected a deliberately modified alert. "
     "The reconstructed path 172.16.0.1 → 192.168.10.51 → 192.168.10.8 shows a limit: the middle hop is built from flows that the model flagged during the scan, and the dataset documents no attack from 192.168.10.51; the path must be read as a lead for the analyst, not a proof.")
 
+a.figure(R / "resultats/captures/investigation.png", "Investigation view of the dashboard during the Thursday replay: hosts reached by the compromised workstation (Neo4j), SHAP explanation of the alert, and reconstructed attack paths.", largeur=2.6)
+
 a.sub("RQ3: polyglot persistence")
 NQ = {"R1": "100 latest flows of an IP", "R2": "one hour of an IP", "R4": "10 IPs in blocklist", "R5": "increment a counter", "R6": "shortest path, ≤ 4 hops"}
 l3 = [["Query (specialised store)", "Specialised (ms)", "MongoDB (ms)", "Ratio"]]
@@ -180,7 +182,7 @@ a.sec("Conclusion")
 a.p("GraphSOC shows that a complete SOC pipeline, from ingestion to explained and auditable alerts, can run on one laptop with open-source components. Each store earns its place except, at this scale, Cassandra. "
     "On the main research question, the answer is nuanced: graph features improve a random forest on known attacks, and they are the best signal for unsupervised anomaly detection, but their spectacular supervised gain on unseen attacks is explained by the attacker’s fixed position in the dataset. "
     "Future work will test graph features on datasets with several attacking hosts and on real enterprise traffic, compare them with graph neural networks, and deploy the pipeline on a cluster.")
-a.p("The code, configuration and results are available with the project deliverables.")
+a.p("**Availability.** The code, the Docker configuration, the raw results and a subtitled demonstration video (4 min 47) are provided with the project deliverables; every number in this paper is read from the result files by the script that generates it.")
 
 a.references([
     "I. Sharafaldin, A. Habibi Lashkari, and A. A. Ghorbani, “Toward generating a new intrusion detection dataset and intrusion traffic characterization,” in _Proc. ICISSP_, 2018, pp. 108–116.",

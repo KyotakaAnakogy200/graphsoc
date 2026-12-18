@@ -12,7 +12,8 @@ R = pathlib.Path(__file__).resolve().parent.parent
 RES, FIG, CAP, MOD = R / "resultats", R / "resultats/figures/fr", R / "resultats/captures", R / "modeles"
 NUIT, BLEU, ORANGE, GRIS, BLANC, ENCRE = RGBColor(0x11, 0x18, 0x27), RGBColor(0x25, 0x7d, 0xe0), RGBColor(0xf4, 0x72, 0x30), RGBColor(0x5f, 0x6b, 0x7a), RGBColor(255, 255, 255), RGBColor(0x19, 0x19, 0x19)
 lire = lambda n: json.loads((RES / f"{n}.json").read_text(encoding="utf-8"))
-A, B, E, Q2, Q3, DEMO, FIN, IDT = (lire(x) for x in ("qr1_a", "qr1_b", "qr1_e", "qr2", "qr3", "demonstration", "modele_final", "identite_attaquant"))
+A, B, E, Q2, Q3, DEMO, FIN, IDT, D = (lire(x) for x in ("qr1_a", "qr1_b", "qr1_e", "qr2", "qr3", "demonstration", "modele_final", "identite_attaquant", "qr1_d"))
+DF = {j: sum(r["pr_auc"] for r in v) / len(v) for j, v in D.items()}
 f = lambda x, d=2: f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
 
 p = Presentation()
@@ -77,7 +78,12 @@ fond = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, W, H)
 fond.fill.solid()
 fond.fill.fore_color.rgb = NUIT
 fond.line.fill.background()
-image(s, MOD / "GraphSOC_embleme.png", Emu(900000), Emu(1700000), h=Emu(3200000))
+image(s, MOD / "GraphSOC_embleme.png", Emu(900000), Emu(1700000), w=Emu(3200000), h=Emu(3200000))
+cartouche = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Emu(500000), Emu(350000), Emu(2500000), Emu(620000))
+cartouche.fill.solid()
+cartouche.fill.fore_color.rgb = BLANC
+cartouche.line.fill.background()
+image(s, MOD / "logo_isga.png", Emu(600000), Emu(420000), w=Emu(2300000), h=Emu(480000))
 texte(s, Emu(4400000), Emu(1800000), Emu(7200000), Emu(900000), "GraphSOC", 54, BLANC, True)
 texte(s, Emu(4400000), Emu(2750000), Emu(7200000), Emu(1200000), "Détection d'intrusions en temps réel enrichie par le graphe, sur une architecture Big Data polyglotte", 22, RGBColor(0xc9, 0xd6, 0xea))
 texte(s, Emu(4400000), Emu(4300000), Emu(7200000), Emu(1200000), ["LOUA Pépé Marcel · 3ᵉ année Cycle Ingénieur, Cybersécurité", "Encadré par Pr. Hanine Mohamed · ISGA · 2026-2027"], 15, RGBColor(0x9c, 0xa8, 0xb8))
@@ -119,6 +125,17 @@ image(s, CAP / "supervision.png", Emu(500000), Emu(1400000))
 s = diapo("Investigation : graphe, explication, chemin")
 image(s, CAP / "investigation.png", Emu(500000), Emu(1000000))
 
+VIDEO = R / "documents" / "Vidéo de démonstration GraphSOC LOUA Pépé Marcel.mp4"
+s = diapo("Vidéo de démonstration", "4 min 47 · sous-titrée · enregistrée pendant le rejeu de l'infiltration")
+affiche = CAP / "affiche_video.png"
+if not affiche.exists():
+    affiche = CAP / "supervision.png"
+from PIL import Image as _I
+_lw, _lh = _I.open(affiche).size
+_h = 4700000
+_w = int(_h * _lw / _lh)
+s.shapes.add_movie(str(VIDEO), Emu((int(W) - _w) // 2), Emu(1450000), Emu(_w), Emu(_h), poster_frame_image=str(affiche), mime_type="video/mp4")
+
 gA = lambda m, j: A["modeles"][f"{m}|{j}"]
 s = diapo("QR1 · Attaques connues", "Protocole A : apprentissage sur le début de chaque attaque, test sur la suite")
 image(s, FIG / "qr1_a.png", Emu(5400000), Emu(1350000))
@@ -138,7 +155,7 @@ puces(s, [f"Une seule adresse (172.16.0.1) lance {f(100*IDT['2017-07-04']['part_
           f"Variables de position seules (PageRank, degré entrant…) : rappel du mardi {f(mo(E,'2017-07-04','F+G position','FORCE_BRUTE'))}",
           "→ le modèle reconnaît la place de l'attaquant, apprise les autres jours",
           "Jeudi, attaquant nouveau : les variables de comportement font mieux que celles de position, mais moins bien que les compteurs",
-          "Sans étiquette (Isolation Forest), le graphe est le meilleur signal : aire PR 0,95 contre 0,85 pour les flux",
+          f"Sans étiquette (Isolation Forest), le graphe est le meilleur signal : aire PR {f(DF['G'])} contre {f(DF['F'])} pour les flux",
           "Conclusion : un gain du graphe sur CIC-IDS2017 doit toujours être accompagné d'un contrôle « position seule »"], taille=18)
 
 q = {int(k): v for k, v in Q2.items()}
@@ -153,8 +170,22 @@ r6 = L3[next(k for k in L3 if k.startswith("R6"))]
 s = diapo("QR3 · Une base par besoin ?")
 image(s, FIG / "qr3.png", Emu(500000), Emu(1300000), w=Emu(7000000))
 chiffre(s, Emu(7900000), Emu(1500000), f"× {f(r6['MongoDB']['p50'][0]/r6['Neo4j']['p50'][0],0)}", "Neo4j contre MongoDB pour un chemin d'attaque")
-chiffre(s, Emu(7900000), Emu(2900000), "× 3", "Redis contre MongoDB pour la liste noire")
+r4 = L3[next(k for k in L3 if k.startswith("R4"))]
+chiffre(s, Emu(7900000), Emu(2900000), f"× {f(r4['MongoDB']['p50'][0] / r4['Redis']['p50'][0], 1)}", "Redis contre MongoDB pour la liste noire")
 chiffre(s, Emu(7900000), Emu(4300000), "plus lente", "Cassandra sur un seul nœud", ORANGE)
+
+s = diapo("Livrables", "Tout est dans le dépôt Git du projet")
+for i, (code_, nom, detail) in enumerate((("L1", "Cahier des charges", "27 pages, 5 chapitres"), ("L2", "Code et tests", "14 tests, dépôt Git"),
+                                         ("L3", "Environnement", "docker compose up"), ("L4", "Tableau de bord", "Streamlit + Power BI"),
+                                         ("L5", "Article IEEE", "en anglais"), ("L6", "Rapport", "39 pages, 4 chapitres"), ("L7", "Vidéo", "4 min 47, sous-titrée"))):
+    x, y = Emu(500000 + (i % 4) * 2850000), Emu(1600000 + (i // 4) * 2200000)
+    c = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, x, y, Emu(2650000), Emu(1900000))
+    c.fill.solid()
+    c.fill.fore_color.rgb = RGBColor(0xee, 0xf3, 0xfa)
+    c.line.color.rgb = BLEU
+    texte(s, x + Emu(150000), y + Emu(150000), Emu(2350000), Emu(500000), code_, 16, BLEU, True)
+    texte(s, x + Emu(150000), y + Emu(650000), Emu(2350000), Emu(600000), nom, 19, ENCRE, True)
+    texte(s, x + Emu(150000), y + Emu(1250000), Emu(2350000), Emu(500000), detail, 14, GRIS)
 
 s = diapo("Conclusion et perspectives")
 puces(s, ["Chaîne Big Data complète et reproductible : une commande, 8 conteneurs, tests de recette réussis",
@@ -169,7 +200,7 @@ fond.fill.solid()
 fond.fill.fore_color.rgb = NUIT
 fond.line.fill.background()
 texte(s, 0, Emu(2700000), W, Emu(900000), "Merci de votre attention", 40, BLANC, True, PP_ALIGN.CENTER)
-texte(s, 0, Emu(3600000), W, Emu(600000), "Démonstration en direct : http://localhost:8501", 18, RGBColor(0x9c, 0xa8, 0xb8), al=PP_ALIGN.CENTER)
+texte(s, 0, Emu(3600000), W, Emu(600000), "LOUA Pépé Marcel · Démonstration en direct : http://localhost:8501", 18, RGBColor(0x9c, 0xa8, 0xb8), al=PP_ALIGN.CENTER)
 out = R / "documents" / "Soutenance GraphSOC LOUA Pépé Marcel.pptx"
 p.save(out)
 print(out, len(p.slides), "diapositives")
