@@ -238,12 +238,12 @@ class Rapport:
                             t.text = t.text.replace(a, b)
         # le titre de la page de garde est plus long que l'original : police un peu plus petite
         for t in self.g[0].iter(f"{{{W}}}t"):
-            if t.text and "Rapport de" in t.text:
+            if t.text and t.text.strip() == couverture.get("Rapport de Stage"):
                 rpr = t.getparent().find("w:rPr", NS)
                 for tag in ("sz", "szCs"):
                     e = rpr.find(f"w:{tag}", NS) if rpr is not None else None
                     if e is not None:
-                        e.set(f"{{{W}}}val", "56")
+                        e.set(f"{{{W}}}val", str(min(68, 1000 // len(t.text.strip()))))   # le titre tient sur une ligne
         # identifiants de dessins uniques (les pages de chapitre sont copiees)
         for k, d in enumerate(self.tree.getroot().iter("{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr")):
             d.set("id", str(5000 + k))

@@ -1,5 +1,4 @@
-"""Cahier des charges GraphSOC : python scripts/build_cahier.py"""
-from gabarit import code, figure, para, produire, puces, tableau, titre1, titre2
+# Contenu du cahier des charges ; execute par build_cahier_stage.py (fonctions titre1, titre2, para... fournies par lui)
 
 titre1("I. Présentation générale")
 titre2("I.1 Contexte")
